@@ -124,21 +124,36 @@ const galleryByGroup: Record<string, { src: ImageMetadata; alt: string; caption:
         Every range below is supplied to hotels, restaurants and cafés in Nagpur and Vidarbha.
         Choose a category to send an enquiry for samples, custom branding or bulk quantities.
       </p>
-      <nav class="jump-nav" aria-label="Product categories">
-        {PRODUCT_GROUPS.map((group) => (
-          <a href={`#${group.id}`}>{group.title}</a>
-        ))}
-      </nav>
     </div>
   </section>
 
+  <div class="products-jump-wrap">
+    <div class="container">
+      <nav class="products-jump-scroll" aria-label="Product categories">
+        {PRODUCT_GROUPS.map((group, idx) => (
+          <a href={`#${group.id}`} class={idx === 0 ? 'is-active' : undefined} data-jump-link={group.id}>
+            {group.title}
+          </a>
+        ))}
+      </nav>
+    </div>
+  </div>
+
   {PRODUCT_GROUPS.map((group) => {
     const photos = galleryByGroup[group.id] || [];
+    const totalCount =
+      (group.items?.length || 0) +
+      (group.sections?.reduce((acc, s) => acc + s.items.length, 0) || 0);
     return (
-      <section class="product-section" id={group.id} aria-labelledby={`${group.id}-heading`}>
+      <section class="product-section" id={group.id} aria-labelledby={`${group.id}-heading`} data-product-section>
         <div class={`container ${photos.length ? 'product-layout' : ''}`}>
           <div class="product-info">
-            <h2 id={`${group.id}-heading`}>{group.title}</h2>
+            <div class="product-heading-row">
+              <h2 id={`${group.id}-heading`}>{group.title}</h2>
+              {totalCount > 0 && (
+                <span class="item-count-pill">{totalCount} listed items</span>
+              )}
+            </div>
             <p class="lede">{group.summary}</p>
 
             {group.items && (
@@ -211,4 +226,26 @@ const galleryByGroup: Record<string, { src: ImageMetadata; alt: string; caption:
       </div>
     </div>
   </section>
+
+  <script>
+    const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-jump-link]'));
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-product-section]'));
+    if (links.length && sections.length && 'IntersectionObserver' in window) {
+      const setActive = (id: string) => {
+        links.forEach((a) => {
+          const active = a.dataset.jumpLink === id;
+          a.classList.toggle('is-active', active);
+          if (active) a.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+        });
+      };
+      const io = new IntersectionObserver(
+        (entries) => {
+          const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+          if (visible[0]?.target.id) setActive(visible[0].target.id);
+        },
+        { rootMargin: '-25% 0px -60% 0px', threshold: 0 }
+      );
+      sections.forEach((sec) => io.observe(sec));
+    }
+  </script>
 </BaseLayout>

@@ -10,7 +10,7 @@ interface Props {
 }
 
 const { title, description, canonicalPath = Astro.url.pathname } = Astro.props;
-const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://annapurnaoffset.pages.dev';
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://annapurnaoffset.netlify.app';
 const canonicalUrl = new URL(canonicalPath, siteOrigin).toString();
 const waUrl = buildWhatsappUrl();
 const pathname = Astro.url.pathname;
@@ -64,6 +64,7 @@ const structuredData = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#A61B12" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />

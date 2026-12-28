@@ -1,6 +1,19 @@
 ---
 interface Props {
-  name: 'phone' | 'whatsapp' | 'arrow-right' | 'menu' | 'close' | 'chevron-left' | 'chevron-right' | 'map-pin' | 'mail' | 'clock';
+  name:
+    | 'phone'
+    | 'whatsapp'
+    | 'arrow-right'
+    | 'menu'
+    | 'close'
+    | 'chevron-left'
+    | 'chevron-right'
+    | 'map-pin'
+    | 'mail'
+    | 'clock'
+    | 'expand'
+    | 'check-circle'
+    | 'alert-circle';
   size?: number;
 }
 const { name, size = 18 } = Astro.props;
@@ -55,4 +68,18 @@ const { name, size = 18 } = Astro.props;
     <circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" />
   </svg>
 )}
-
+{name === 'expand' && (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" />
+  </svg>
+)}
+{name === 'check-circle' && (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" />
+  </svg>
+)}
+{name === 'alert-circle' && (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" />
+  </svg>
+)}

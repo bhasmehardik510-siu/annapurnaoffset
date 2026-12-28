@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import { SITE, buildWhatsappUrl } from '../data/site';
-import { WORK_CATEGORIES, WORK_ITEMS } from '../data/work';
+import { WORK_CATEGORIES, WORK_ITEMS, getEnquiryCategory } from '../data/work';
 
 const waUrl = buildWhatsappUrl();
 ---
@@ -25,22 +25,23 @@ const waUrl = buildWhatsappUrl();
 
   <section class="section">
     <div class="container">
-      <div class="filter-bar" role="group" aria-label="Filter work by category">
-        {WORK_CATEGORIES.map((cat, idx) => (
-          <button
-            type="button"
-            class="filter-btn"
-            data-filter={cat.id}
-            aria-pressed={idx === 0 ? 'true' : 'false'}
-          >
-            {cat.label}
-          </button>
-        ))}
+      <div class="filter-row">
+        <div class="filter-bar" role="group" aria-label="Filter work by category">
+          {WORK_CATEGORIES.map((cat, idx) => (
+            <button
+              type="button"
+              class="filter-btn"
+              data-filter={cat.id}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+            >
+              {cat.label}
+            </button>
+          ))}
+        </div>
+        <p class="filter-count" aria-live="polite" data-filter-status>
+          Showing {WORK_ITEMS.length} items
+        </p>
       </div>
-
-      <p class="sr-only" aria-live="polite" data-filter-status>
-        Showing all {WORK_ITEMS.length} items.
-      </p>
 
       <div class="work-spread" data-work-grid>
         {WORK_ITEMS.map((item) => (
@@ -57,6 +58,7 @@ const waUrl = buildWhatsappUrl();
               data-title={item.title}
               data-caption={item.caption}
               data-category-label={item.categoryLabel}
+              data-enquiry-category={getEnquiryCategory(item.category)}
               data-mockup={item.isMockup ? 'true' : 'false'}
               data-alt={item.alt}
               aria-label={`Enlarge image: ${item.title}${item.isMockup ? ' (Design mockup)' : ''}`}
@@ -71,10 +73,16 @@ const waUrl = buildWhatsappUrl();
               />
             </button>
             <figcaption class="plate-meta">
-              <div class="plate-top">
-                <span class="plate-title">{item.title}</span>
-                {item.isMockup && <span class="tag">Design mockup</span>}
-                <span class="tag tag-subtle">{item.categoryLabel}</span>
+              <div class="plate-action-row">
+                <div class="plate-top">
+                  <span class="plate-title">{item.title}</span>
+                  {item.isMockup && <span class="tag">Design mockup</span>}
+                  <span class="tag tag-subtle">{item.categoryLabel}</span>
+                </div>
+                <span class="plate-zoom-cue" aria-hidden="true">
+                  <Icon name="expand" size={14} />
+                  <span>Enlarge</span>
+                </span>
               </div>
               <span class="plate-caption">{item.caption}</span>
             </figcaption>
@@ -120,11 +128,19 @@ const waUrl = buildWhatsappUrl();
         <img src="" alt="" data-lightbox-img />
       </div>
       <div class="lightbox-caption">
-        <div class="plate-top">
-          <h2 id="lightbox-title" data-lightbox-title></h2>
-          <span class="tag" data-lightbox-mockup hidden>Design mockup</span>
+        <div class="lightbox-foot">
+          <div>
+            <div class="plate-top">
+              <h2 id="lightbox-title" data-lightbox-title></h2>
+              <span class="tag" data-lightbox-mockup hidden>Design mockup</span>
+            </div>
+            <p class="plate-caption" data-lightbox-caption style="margin-top:0.25rem;"></p>
+          </div>
+          <a class="btn btn-primary btn-sm" href="/enquiry" data-lightbox-enquire>
+            <span>Enquire about similar</span>
+            <Icon name="arrow-right" size={16} />
+          </a>
         </div>
-        <p class="plate-caption" data-lightbox-caption></p>
       </div>
     </div>
   </dialog>
@@ -151,7 +167,7 @@ const waUrl = buildWhatsappUrl();
           if (match) count += 1;
         });
         if (filterStatus) {
-          filterStatus.textContent = `Showing ${count} ${count === 1 ? 'item' : 'items'}.`;
+          filterStatus.textContent = `Showing ${count} ${count === 1 ? 'item' : 'items'}`;
         }
       });
     });
@@ -161,6 +177,7 @@ const waUrl = buildWhatsappUrl();
     const lbTitle = dialog?.querySelector<HTMLElement>('[data-lightbox-title]');
     const lbCaption = dialog?.querySelector<HTMLElement>('[data-lightbox-caption]');
     const lbMockup = dialog?.querySelector<HTMLElement>('[data-lightbox-mockup]');
+    const lbEnquire = dialog?.querySelector<HTMLAnchorElement>('[data-lightbox-enquire]');
     const lbCount = dialog?.querySelector<HTMLElement>('[data-lightbox-count]');
     const btnPrev = dialog?.querySelector<HTMLButtonElement>('[data-lightbox-prev]');
     const btnNext = dialog?.querySelector<HTMLButtonElement>('[data-lightbox-next]');
@@ -182,6 +199,10 @@ const waUrl = buildWhatsappUrl();
       lbTitle.textContent = trigger.dataset.title || '';
       lbCaption.textContent = trigger.dataset.caption || '';
       lbMockup.hidden = trigger.dataset.mockup !== 'true';
+      if (lbEnquire) {
+        const cat = trigger.dataset.enquiryCategory || '';
+        lbEnquire.href = cat ? `/enquiry?category=${encodeURIComponent(cat)}` : '/enquiry';
+      }
       lbCount.textContent = `${currentIndex + 1} / ${currentList.length}`;
     };
 

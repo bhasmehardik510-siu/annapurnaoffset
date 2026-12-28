@@ -42,6 +42,18 @@ export interface WorkItem {
   contain?: boolean;
 }
 
+const ENQUIRY_BY_WORK_CAT: Record<WorkCategory, string> = {
+  'cards-stationery': 'Stationery & printed cards',
+  signage: 'Signage & licence boards',
+  'branded-merchandise': 'Branded merchandise & mugs',
+  packaging: 'Printed cups & packaging',
+  menus: 'Menus & table print',
+};
+
+export function getEnquiryCategory(cat: WorkCategory): string {
+  return ENQUIRY_BY_WORK_CAT[cat];
+}
+
 export const WORK_ITEMS: WorkItem[] = [
   {
     id: 'radisson-mug-building',

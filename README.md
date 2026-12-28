@@ -11,29 +11,14 @@ Static Astro website for **Annapurna Offset** (Nagpur) built to showcase printed
 - **Team**: 15 people
 - **Area served**: Nagpur and Vidarbha
 
-Approvals are recorded in `approved.txt`. Original unedited source files are kept in `source-assets/` (and `New folder/`).
+Approvals are recorded in `approved.txt`. Original unedited source files stay local in `source-assets/` and `New folder/` (gitignored).
 
 ## Commands
 - `npm run dev` — start local dev server
 - `npm run build` — build static site into `dist/` (includes `sitemap-index.xml`)
 - `npm run preview` — preview built `dist/`
 
-## Web3Forms Setup
-1. Visit https://web3forms.com and request an access key for `annapurnaoffset2@gmail.com`.
-2. For local testing, copy `.env.example` to `.env` and set `PUBLIC_WEB3FORMS_KEY=<your-key>`, then rebuild.
-3. For AWS Amplify Gen 3 preview/production:
-   ```powershell
-   aws amplifygen3 var set PUBLIC_WEB3FORMS_KEY <your-key>
-   ```
-The enquiry form never reports success unless Web3Forms confirms delivery (`res.ok && data.success === true`). If delivery fails or the key is unset, all typed fields remain intact and a pre-filled WhatsApp fallback link is provided.
-
-## Deploy to AWS Amplify Gen 3
-```powershell
-aws login
-aws sts get-caller-identity
-aws amplifygen3 create --name annapurna-offset
-aws amplifygen3 var set PUBLIC_WEB3FORMS_KEY <your-key>
-aws amplifygen3 deploy
-```
-Only deploy to production (`aws amplifygen3 deploy --env production`) after reviewing the preview URL.
-
+## Deploy to Netlify (Free, No Git Required)
+1. Ensure `.env` has `PUBLIC_WEB3FORMS_KEY=<your-key>` and run `npm run build`.
+2. Open **https://app.netlify.com/drop** and drag in the **`dist/`** folder.
+3. In Netlify, open **Site configuration → Change site name** and set **`annapurnaoffset`** → `https://annapurnaoffset.netlify.app`.

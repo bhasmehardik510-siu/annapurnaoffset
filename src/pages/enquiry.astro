@@ -38,7 +38,10 @@ const waUrl = buildWhatsappUrl();
           tabindex="-1"
           hidden
         >
-          <h2 id="error-summary-title">Please fix the following before sending:</h2>
+          <div class="status-head">
+            <Icon name="alert-circle" size={20} />
+            <h2 id="error-summary-title">Please fix the following before sending:</h2>
+          </div>
           <ul id="error-summary-list"></ul>
         </div>
 
@@ -49,7 +52,10 @@ const waUrl = buildWhatsappUrl();
           tabindex="-1"
           hidden
         >
-          <h2>Enquiry sent</h2>
+          <div class="status-head">
+            <Icon name="check-circle" size={22} />
+            <h2>Enquiry sent</h2>
+          </div>
           <p>
             Thank you. Your enquiry has been delivered to <strong>{SITE.email}</strong>. We reply
             during working hours ({SITE.hours}).
@@ -78,7 +84,10 @@ const waUrl = buildWhatsappUrl();
           tabindex="-1"
           hidden
         >
-          <h3>We could not send your enquiry right now</h3>
+          <div class="status-head">
+            <Icon name="alert-circle" size={20} />
+            <h3>We could not send your enquiry right now</h3>
+          </div>
           <p id="form-failure-text"></p>
           <p>Everything you typed is still below.</p>
           <div class="btn-row" style="margin-top:0.25rem;">
@@ -196,6 +205,7 @@ const waUrl = buildWhatsappUrl();
 
         <div class="btn-row">
           <button type="submit" class="btn btn-primary" id="submit-btn">
+            <span class="spinner" id="submit-spinner" hidden aria-hidden="true"></span>
             <span id="submit-btn-label">Send enquiry</span>
           </button>
           <a
@@ -258,8 +268,10 @@ const waUrl = buildWhatsappUrl();
       const failureText = document.getElementById('form-failure-text')!;
       const successWaLink = document.getElementById('success-wa-link') as HTMLAnchorElement;
       const failureWaLink = document.getElementById('failure-wa-link') as HTMLAnchorElement;
+      const directWaLink = document.getElementById('direct-wa-link') as HTMLAnchorElement;
       const sendAnotherBtn = document.getElementById('send-another-btn')!;
       const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement;
+      const submitSpinner = document.getElementById('submit-spinner')!;
       const submitLabel = document.getElementById('submit-btn-label')!;
 
       // Pre-select category from ?category=
@@ -334,12 +346,25 @@ const waUrl = buildWhatsappUrl();
         return `https://wa.me/${waNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
       };
 
-      // Inline blur validation
+      // Keep direct WhatsApp button synced with anything typed so far
+      const syncDirectWa = () => {
+        const hasInput = [nameEl, businessEl, phoneEl, emailEl, categoryEl, quantityEl, messageEl].some(
+          (el) => el.value.trim().length > 0
+        );
+        if (hasInput) {
+          directWaLink.href = buildWaDraft();
+        }
+      };
+
+      // Inline blur validation & live WhatsApp draft sync
       Object.keys(validators).forEach((id) => {
         fields[id].addEventListener('blur', () => {
           setFieldError(id, validators[id]());
         });
       });
+      form.addEventListener('input', syncDirectWa);
+      form.addEventListener('change', syncDirectWa);
+      if (requestedCategory) syncDirectWa();
 
       sendAnotherBtn.addEventListener('click', () => {
         form.reset();
@@ -398,6 +423,7 @@ const waUrl = buildWhatsappUrl();
         }
 
         submitBtn.disabled = true;
+        submitSpinner.hidden = false;
         submitLabel.textContent = 'Sending…';
 
         try {
@@ -445,6 +471,7 @@ const waUrl = buildWhatsappUrl();
           failureBox.focus();
         } finally {
           submitBtn.disabled = false;
+          submitSpinner.hidden = true;
           submitLabel.textContent = 'Send enquiry';
         }
       });

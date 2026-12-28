@@ -99,6 +99,29 @@ const homeCategories = [
     </div>
   </section>
 
+  <section class="proof-strip" aria-label="Key business facts">
+    <div class="container">
+      <ul class="proof-grid">
+        <li>
+          <span class="proof-val">{SITE.yearsInBusiness} years</span>
+          <span class="proof-lbl">Printing &amp; hospitality supply</span>
+        </li>
+        <li>
+          <span class="proof-val">{SITE.teamSize} people</span>
+          <span class="proof-lbl">In-house Nagpur team</span>
+        </li>
+        <li>
+          <span class="proof-val">Vidarbha</span>
+          <span class="proof-lbl">Service area around Nagpur</span>
+        </li>
+        <li>
+          <span class="proof-val">Mon–Sat</span>
+          <span class="proof-lbl">11 am to 7 pm (Sunday closed)</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
   <section class="section section-warm" aria-labelledby="categories-heading">
     <div class="container">
       <div class="section-head section-head--split">
@@ -162,6 +185,7 @@ const homeCategories = [
               <div class="plate-top">
                 <span class="plate-title">{item.title}</span>
                 {item.isMockup && <span class="tag">Design mockup</span>}
+                <span class="tag tag-subtle">{item.categoryLabel}</span>
               </div>
               <span class="plate-caption">{item.caption}</span>
             </figcaption>
