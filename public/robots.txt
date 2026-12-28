@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://annapurnaoffset.in/sitemap-index.xml
-
+Sitemap: https://annapurnaoffset.anikamohite619.workers.dev/sitemap-index.xml

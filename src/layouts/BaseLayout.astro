@@ -10,7 +10,7 @@ interface Props {
 }
 
 const { title, description, canonicalPath = Astro.url.pathname } = Astro.props;
-const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://annapurnaoffset.in';
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://annapurnaoffset.anikamohite619.workers.dev';
 const canonicalUrl = new URL(canonicalPath, siteOrigin).toString();
 const waUrl = buildWhatsappUrl();
 const pathname = Astro.url.pathname;
