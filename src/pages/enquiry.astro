@@ -1,0 +1,454 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, ENQUIRY_CATEGORIES, buildWhatsappUrl } from '../data/site';
+
+const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY || '';
+const waUrl = buildWhatsappUrl();
+---
+<BaseLayout
+  title="Send an Enquiry — Annapurna Offset, Nagpur"
+  description="Request quotes or product samples for hotel amenities, printing, menus, signage and packaging in Nagpur and Vidarbha."
+  canonicalPath="/enquiry"
+>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Enquiry</span>
+      <h1>Send us your requirement</h1>
+      <p class="lede">
+        Share your property name, phone number and what you need. Your enquiry goes straight to
+        <strong>{SITE.email}</strong>, and you can also follow up on WhatsApp with the same details.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container enquiry-layout">
+      <form
+        class="enquiry-form"
+        id="enquiry-form"
+        novalidate
+        data-web3forms-key={web3formsKey}
+        data-wa-number={SITE.whatsappNumber}
+      >
+        <div
+          class="status-box status-error"
+          id="error-summary"
+          role="alert"
+          tabindex="-1"
+          hidden
+        >
+          <h2 id="error-summary-title">Please fix the following before sending:</h2>
+          <ul id="error-summary-list"></ul>
+        </div>
+
+        <div
+          class="status-box status-success"
+          id="form-success"
+          role="status"
+          tabindex="-1"
+          hidden
+        >
+          <h2>Enquiry sent</h2>
+          <p>
+            Thank you. Your enquiry has been delivered to <strong>{SITE.email}</strong>. We reply
+            during working hours ({SITE.hours}).
+          </p>
+          <div class="btn-row" style="margin-top:0.35rem;">
+            <a
+              class="btn btn-whatsapp"
+              id="success-wa-link"
+              href={waUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Icon name="whatsapp" size={18} />
+              <span>Send same details on WhatsApp</span>
+            </a>
+            <button type="button" class="btn btn-outline" id="send-another-btn">
+              Send another enquiry
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="status-box status-error"
+          id="form-failure"
+          role="alert"
+          tabindex="-1"
+          hidden
+        >
+          <h3>We could not send your enquiry right now</h3>
+          <p id="form-failure-text"></p>
+          <p>Everything you typed is still below.</p>
+          <div class="btn-row" style="margin-top:0.25rem;">
+            <a
+              class="btn btn-whatsapp btn-sm"
+              id="failure-wa-link"
+              href={waUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Icon name="whatsapp" size={16} />
+              <span>Send on WhatsApp instead</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hp-field" aria-hidden="true">
+          <label for="botcheck">Leave this field empty</label>
+          <input type="checkbox" id="botcheck" name="botcheck" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="name">Your name <span class="req" aria-hidden="true">*</span></label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              autocomplete="name"
+              required
+              aria-describedby="name-error"
+            />
+            <span class="field-error" id="name-error"></span>
+          </div>
+
+          <div class="field">
+            <label for="business">Hotel, restaurant or café name <span class="req" aria-hidden="true">*</span></label>
+            <input
+              type="text"
+              id="business"
+              name="business"
+              autocomplete="organization"
+              required
+              aria-describedby="business-error"
+            />
+            <span class="field-error" id="business-error"></span>
+          </div>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="phone">Phone / WhatsApp number <span class="req" aria-hidden="true">*</span></label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              inputmode="tel"
+              autocomplete="tel"
+              placeholder="e.g. 98817 43027"
+              required
+              aria-describedby="phone-hint phone-error"
+            />
+            <span class="field-hint" id="phone-hint">10-digit Indian mobile number (with or without +91).</span>
+            <span class="field-error" id="phone-error"></span>
+          </div>
+
+          <div class="field">
+            <label for="email">Email <span class="opt">(optional)</span></label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              inputmode="email"
+              autocomplete="email"
+              aria-describedby="email-error"
+            />
+            <span class="field-error" id="email-error"></span>
+          </div>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="category">Category <span class="req" aria-hidden="true">*</span></label>
+            <select id="category" name="category" required aria-describedby="category-error">
+              <option value="">Choose a category</option>
+              {ENQUIRY_CATEGORIES.map((cat) => (
+                <option value={cat}>{cat}</option>
+              ))}
+            </select>
+            <span class="field-error" id="category-error"></span>
+          </div>
+
+          <div class="field">
+            <label for="quantity">Approximate quantity <span class="opt">(optional)</span></label>
+            <input
+              type="text"
+              id="quantity"
+              name="quantity"
+              placeholder="e.g. 500 boxes, 1,000 sets"
+            />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="message">Message <span class="req" aria-hidden="true">*</span></label>
+          <textarea
+            id="message"
+            name="message"
+            required
+            placeholder="Items needed, size or custom branding details, and delivery city."
+            aria-describedby="message-error"
+          ></textarea>
+          <span class="field-error" id="message-error"></span>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary" id="submit-btn">
+            <span id="submit-btn-label">Send enquiry</span>
+          </button>
+          <a
+            class="btn btn-whatsapp"
+            id="direct-wa-link"
+            href={waUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Icon name="whatsapp" size={18} />
+            <span>WhatsApp us</span>
+          </a>
+        </div>
+      </form>
+
+      <aside class="aside-card" aria-label="Direct contact details">
+        <h2>Prefer to call or visit?</h2>
+        <p class="lede" style="font-size:0.98rem;">
+          Speak with us directly during working hours ({SITE.hours}).
+        </p>
+        <p style="display:flex;align-items:center;gap:0.55rem;">
+          <Icon name="phone" size={18} />
+          <a href={`tel:${SITE.phoneTel}`} style="font-weight:700;">{SITE.phoneDisplay}</a>
+        </p>
+        <p style="display:flex;align-items:center;gap:0.55rem;">
+          <Icon name="mail" size={18} />
+          <a href={`mailto:${SITE.email}`} style="font-weight:700;">{SITE.email}</a>
+        </p>
+        <p style="display:flex;align-items:flex-start;gap:0.55rem;">
+          <Icon name="map-pin" size={18} />
+          <span>{SITE.addressLine1}<br />{SITE.addressLine2}</span>
+        </p>
+        <p style="display:flex;align-items:center;gap:0.55rem;">
+          <Icon name="clock" size={18} />
+          <span>{SITE.hours}</span>
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <script>
+    const form = document.getElementById('enquiry-form') as HTMLFormElement | null;
+    if (form) {
+      const accessKey = (form.dataset.web3formsKey || '').trim();
+      const waNumber = form.dataset.waNumber || '919881743027';
+
+      const nameEl = form.querySelector<HTMLInputElement>('#name')!;
+      const businessEl = form.querySelector<HTMLInputElement>('#business')!;
+      const phoneEl = form.querySelector<HTMLInputElement>('#phone')!;
+      const emailEl = form.querySelector<HTMLInputElement>('#email')!;
+      const categoryEl = form.querySelector<HTMLSelectElement>('#category')!;
+      const quantityEl = form.querySelector<HTMLInputElement>('#quantity')!;
+      const messageEl = form.querySelector<HTMLTextAreaElement>('#message')!;
+      const botcheckEl = form.querySelector<HTMLInputElement>('#botcheck')!;
+
+      const errorSummary = document.getElementById('error-summary')!;
+      const errorList = document.getElementById('error-summary-list')!;
+      const successBox = document.getElementById('form-success')!;
+      const failureBox = document.getElementById('form-failure')!;
+      const failureText = document.getElementById('form-failure-text')!;
+      const successWaLink = document.getElementById('success-wa-link') as HTMLAnchorElement;
+      const failureWaLink = document.getElementById('failure-wa-link') as HTMLAnchorElement;
+      const sendAnotherBtn = document.getElementById('send-another-btn')!;
+      const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement;
+      const submitLabel = document.getElementById('submit-btn-label')!;
+
+      // Pre-select category from ?category=
+      const params = new URLSearchParams(window.location.search);
+      const requestedCategory = params.get('category');
+      if (requestedCategory) {
+        const match = Array.from(categoryEl.options).find(
+          (opt) => opt.value.toLowerCase() === requestedCategory.toLowerCase()
+        );
+        if (match) categoryEl.value = match.value;
+      }
+
+      const normalizeIndianPhone = (raw: string): string => {
+        const digits = raw.replace(/[\s\-().]/g, '');
+        if (digits.startsWith('+91') && digits.length === 13) return digits.slice(3);
+        if (digits.startsWith('91') && digits.length === 12) return digits.slice(2);
+        if (digits.startsWith('0') && digits.length === 11) return digits.slice(1);
+        return digits;
+      };
+
+      const validators: Record<string, () => string> = {
+        name: () => (nameEl.value.trim() ? '' : 'Enter your name.'),
+        business: () => (businessEl.value.trim() ? '' : 'Enter your hotel, restaurant or café name.'),
+        phone: () => {
+          const v = phoneEl.value.trim();
+          if (!v) return 'Enter your phone or WhatsApp number.';
+          const clean = normalizeIndianPhone(v);
+          return /^[6-9]\d{9}$/.test(clean)
+            ? ''
+            : 'Enter a valid 10-digit Indian mobile number.';
+        },
+        email: () => {
+          const v = emailEl.value.trim();
+          if (!v) return '';
+          return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'Enter a valid email address.';
+        },
+        category: () => (categoryEl.value.trim() ? '' : 'Choose a product category.'),
+        message: () => (messageEl.value.trim() ? '' : 'Add a short message about what you need.'),
+      };
+
+      const fields: Record<string, HTMLElement> = {
+        name: nameEl,
+        business: businessEl,
+        phone: phoneEl,
+        email: emailEl,
+        category: categoryEl,
+        message: messageEl,
+      };
+
+      const setFieldError = (id: string, msg: string) => {
+        const el = fields[id];
+        const errSpan = document.getElementById(`${id}-error`);
+        if (errSpan) errSpan.textContent = msg;
+        if (msg) {
+          el.setAttribute('aria-invalid', 'true');
+        } else {
+          el.removeAttribute('aria-invalid');
+        }
+      };
+
+      const buildWaDraft = () => {
+        const lines = [
+          'Hello Annapurna Offset, enquiry details:',
+          nameEl.value.trim() ? `Name: ${nameEl.value.trim()}` : '',
+          businessEl.value.trim() ? `Business: ${businessEl.value.trim()}` : '',
+          phoneEl.value.trim() ? `Phone: ${phoneEl.value.trim()}` : '',
+          emailEl.value.trim() ? `Email: ${emailEl.value.trim()}` : '',
+          categoryEl.value.trim() ? `Category: ${categoryEl.value.trim()}` : '',
+          quantityEl.value.trim() ? `Quantity: ${quantityEl.value.trim()}` : '',
+          messageEl.value.trim() ? `Message: ${messageEl.value.trim()}` : '',
+        ].filter(Boolean);
+        return `https://wa.me/${waNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
+      };
+
+      // Inline blur validation
+      Object.keys(validators).forEach((id) => {
+        fields[id].addEventListener('blur', () => {
+          setFieldError(id, validators[id]());
+        });
+      });
+
+      sendAnotherBtn.addEventListener('click', () => {
+        form.reset();
+        successBox.hidden = true;
+        failureBox.hidden = true;
+        errorSummary.hidden = true;
+        Object.keys(fields).forEach((id) => setFieldError(id, ''));
+        nameEl.focus();
+      });
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        successBox.hidden = true;
+        failureBox.hidden = true;
+
+        // Spam honeypot check — silently ignore bots without showing success
+        if (botcheckEl.checked) {
+          return;
+        }
+
+        const errors: { id: string; msg: string }[] = [];
+        for (const id of Object.keys(validators)) {
+          const msg = validators[id]();
+          setFieldError(id, msg);
+          if (msg) errors.push({ id, msg });
+        }
+
+        if (errors.length > 0) {
+          errorList.innerHTML = '';
+          errors.forEach(({ id, msg }) => {
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            a.href = `#${id}`;
+            a.textContent = msg;
+            a.addEventListener('click', (ev) => {
+              ev.preventDefault();
+              fields[id].focus();
+            });
+            li.appendChild(a);
+            errorList.appendChild(li);
+          });
+          errorSummary.hidden = false;
+          errorSummary.focus();
+          return;
+        }
+
+        errorSummary.hidden = true;
+
+        if (!accessKey) {
+          failureWaLink.href = buildWaDraft();
+          failureText.textContent =
+            'The online enquiry form is not connected to the email service yet. Please send the same details on WhatsApp or call +91 98817 43027.';
+          failureBox.hidden = false;
+          failureBox.focus();
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitLabel.textContent = 'Sending…';
+
+        try {
+          const payload = {
+            access_key: accessKey,
+            subject: `New enquiry from ${businessEl.value.trim()} (${categoryEl.value.trim()})`,
+            from_name: 'Annapurna Offset Website',
+            name: nameEl.value.trim(),
+            business: businessEl.value.trim(),
+            phone: normalizeIndianPhone(phoneEl.value.trim()),
+            email: emailEl.value.trim() || 'Not provided',
+            category: categoryEl.value.trim(),
+            quantity: quantityEl.value.trim() || 'Not specified',
+            message: messageEl.value.trim(),
+            botcheck: false,
+          };
+
+          const res = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json',
+            },
+            body: JSON.stringify(payload),
+          });
+
+          const data = await res.json().catch(() => null);
+          if (res.ok && data && data.success === true) {
+            successWaLink.href = buildWaDraft();
+            successBox.hidden = false;
+            successBox.focus();
+          } else {
+            failureWaLink.href = buildWaDraft();
+            failureText.textContent =
+              (data && typeof data.message === 'string' && data.message) ||
+              'The enquiry service did not confirm delivery. Please try again or use WhatsApp.';
+            failureBox.hidden = false;
+            failureBox.focus();
+          }
+        } catch {
+          failureWaLink.href = buildWaDraft();
+          failureText.textContent =
+            'Network error while sending. Please check your connection and try again, or use WhatsApp.';
+          failureBox.hidden = false;
+          failureBox.focus();
+        } finally {
+          submitBtn.disabled = false;
+          submitLabel.textContent = 'Send enquiry';
+        }
+      });
+    }
+  </script>
+</BaseLayout>
+

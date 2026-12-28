@@ -1,0 +1,218 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, buildWhatsappUrl } from '../data/site';
+import { WORK_CATEGORIES, WORK_ITEMS } from '../data/work';
+
+const waUrl = buildWhatsappUrl();
+---
+<BaseLayout
+  title="Work Gallery — Annapurna Offset, Nagpur"
+  description="Browse printing, signage, menus, branded merchandise and packaging produced by Annapurna Offset in Nagpur. Tap any photo to enlarge."
+  canonicalPath="/work"
+>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Portfolio</span>
+      <h1>Our work</h1>
+      <p class="lede">
+        Real photographs of printed work, signage and packaging from our press, plus concept
+        renders clearly labelled as design mockups. Tap any image to inspect it larger.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="filter-bar" role="group" aria-label="Filter work by category">
+        {WORK_CATEGORIES.map((cat, idx) => (
+          <button
+            type="button"
+            class="filter-btn"
+            data-filter={cat.id}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+          >
+            {cat.label}
+          </button>
+        ))}
+      </div>
+
+      <p class="sr-only" aria-live="polite" data-filter-status>
+        Showing all {WORK_ITEMS.length} items.
+      </p>
+
+      <div class="work-spread" data-work-grid>
+        {WORK_ITEMS.map((item) => (
+          <figure
+            class={`plate ${item.span}`}
+            id={item.id}
+            data-category={item.category}
+            data-work-item
+          >
+            <button
+              type="button"
+              class={`plate-btn ${item.contain ? 'plate-btn--contain' : ''} ${item.ratio ? `plate-ratio-${item.ratio}` : ''}`}
+              data-lightbox-open={item.id}
+              data-title={item.title}
+              data-caption={item.caption}
+              data-category-label={item.categoryLabel}
+              data-mockup={item.isMockup ? 'true' : 'false'}
+              data-alt={item.alt}
+              aria-label={`Enlarge image: ${item.title}${item.isMockup ? ' (Design mockup)' : ''}`}
+            >
+              <Image
+                src={item.image}
+                alt={item.alt}
+                widths={[400, 720, 1100]}
+                sizes={item.span === 'span-7' || item.span === 'span-6' ? '(max-width: 719px) 100vw, 55vw' : '(max-width: 719px) 100vw, 40vw'}
+                loading="lazy"
+                format="webp"
+              />
+            </button>
+            <figcaption class="plate-meta">
+              <div class="plate-top">
+                <span class="plate-title">{item.title}</span>
+                {item.isMockup && <span class="tag">Design mockup</span>}
+                <span class="tag tag-subtle">{item.categoryLabel}</span>
+              </div>
+              <span class="plate-caption">{item.caption}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container cta-band-inner">
+      <div>
+        <h2>Planning a similar print run?</h2>
+        <p style="margin-top:0.45rem;">Send your spec and quantity, or message us directly on WhatsApp.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/enquiry">Send enquiry</a>
+        <a class="btn btn-whatsapp" href={waUrl} target="_blank" rel="noopener noreferrer">
+          <Icon name="whatsapp" size={18} />
+          <span>WhatsApp us</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <dialog class="lightbox" id="work-lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <span class="lightbox-count" data-lightbox-count>1 / 1</span>
+        <div class="lightbox-actions">
+          <button type="button" class="icon-btn" data-lightbox-prev aria-label="Previous image">
+            <Icon name="chevron-left" size={20} />
+          </button>
+          <button type="button" class="icon-btn" data-lightbox-next aria-label="Next image">
+            <Icon name="chevron-right" size={20} />
+          </button>
+          <button type="button" class="icon-btn" data-lightbox-close aria-label="Close enlarged view">
+            <Icon name="close" size={20} />
+          </button>
+        </div>
+      </div>
+      <div class="lightbox-stage">
+        <img src="" alt="" data-lightbox-img />
+      </div>
+      <div class="lightbox-caption">
+        <div class="plate-top">
+          <h2 id="lightbox-title" data-lightbox-title></h2>
+          <span class="tag" data-lightbox-mockup hidden>Design mockup</span>
+        </div>
+        <p class="plate-caption" data-lightbox-caption></p>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    const filterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+    const workFigures = Array.from(document.querySelectorAll<HTMLElement>('[data-work-item]'));
+    const filterStatus = document.querySelector<HTMLElement>('[data-filter-status]');
+
+    const getVisibleButtons = () =>
+      workFigures
+        .filter((fig) => !fig.hidden)
+        .map((fig) => fig.querySelector<HTMLButtonElement>('[data-lightbox-open]'))
+        .filter((btn): btn is HTMLButtonElement => Boolean(btn));
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.dataset.filter || 'all';
+        filterButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        let count = 0;
+        workFigures.forEach((fig) => {
+          const match = selected === 'all' || fig.dataset.category === selected;
+          fig.hidden = !match;
+          if (match) count += 1;
+        });
+        if (filterStatus) {
+          filterStatus.textContent = `Showing ${count} ${count === 1 ? 'item' : 'items'}.`;
+        }
+      });
+    });
+
+    const dialog = document.getElementById('work-lightbox') as HTMLDialogElement | null;
+    const lbImg = dialog?.querySelector<HTMLImageElement>('[data-lightbox-img]');
+    const lbTitle = dialog?.querySelector<HTMLElement>('[data-lightbox-title]');
+    const lbCaption = dialog?.querySelector<HTMLElement>('[data-lightbox-caption]');
+    const lbMockup = dialog?.querySelector<HTMLElement>('[data-lightbox-mockup]');
+    const lbCount = dialog?.querySelector<HTMLElement>('[data-lightbox-count]');
+    const btnPrev = dialog?.querySelector<HTMLButtonElement>('[data-lightbox-prev]');
+    const btnNext = dialog?.querySelector<HTMLButtonElement>('[data-lightbox-next]');
+    const btnClose = dialog?.querySelector<HTMLButtonElement>('[data-lightbox-close]');
+
+    let currentList: HTMLButtonElement[] = [];
+    let currentIndex = 0;
+    let lastOpener: HTMLButtonElement | null = null;
+
+    const renderSlide = (index: number) => {
+      if (!currentList.length || !lbImg || !lbTitle || !lbCaption || !lbMockup || !lbCount) return;
+      currentIndex = (index + currentList.length) % currentList.length;
+      const trigger = currentList[currentIndex];
+      const img = trigger.querySelector('img');
+      if (img) {
+        lbImg.src = img.currentSrc || img.src;
+        lbImg.alt = trigger.dataset.alt || img.alt;
+      }
+      lbTitle.textContent = trigger.dataset.title || '';
+      lbCaption.textContent = trigger.dataset.caption || '';
+      lbMockup.hidden = trigger.dataset.mockup !== 'true';
+      lbCount.textContent = `${currentIndex + 1} / ${currentList.length}`;
+    };
+
+    document.querySelectorAll<HTMLButtonElement>('[data-lightbox-open]').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        if (!dialog) return;
+        currentList = getVisibleButtons();
+        lastOpener = trigger;
+        const idx = currentList.indexOf(trigger);
+        renderSlide(idx >= 0 ? idx : 0);
+        dialog.showModal();
+        btnClose?.focus();
+      });
+    });
+
+    btnPrev?.addEventListener('click', () => renderSlide(currentIndex - 1));
+    btnNext?.addEventListener('click', () => renderSlide(currentIndex + 1));
+    btnClose?.addEventListener('click', () => dialog?.close());
+
+    dialog?.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+
+    dialog?.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') renderSlide(currentIndex - 1);
+      if (e.key === 'ArrowRight') renderSlide(currentIndex + 1);
+    });
+
+    dialog?.addEventListener('close', () => {
+      lastOpener?.focus();
+    });
+  </script>
+</BaseLayout>
+

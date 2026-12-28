@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, CLIENTS, buildWhatsappUrl } from '../data/site';
+
+const waUrl = buildWhatsappUrl();
+---
+<BaseLayout
+  title="About & Contact — Annapurna Offset, Nagpur"
+  description="Annapurna Offset has served hotels, restaurants and cafés in Nagpur and Vidarbha for 15 years with a team of 15 people. Visit us at Narendra Nagar, Nagpur."
+  canonicalPath="/about"
+>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">About &amp; contact</span>
+      <h1>{SITE.yearsInBusiness} years supplying Nagpur &amp; Vidarbha</h1>
+      <p class="lede">
+        Annapurna Offset is a printing and hospitality-supplies business based in Narendra Nagar,
+        Nagpur, with a team of {SITE.teamSize} people serving hotels, restaurants, cafés and
+        corporate properties across {SITE.areaServed}.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container facts-grid">
+      <div>
+        <h2 style="margin-bottom:1.1rem;">Business details</h2>
+        <dl class="facts-list">
+          <div class="facts-row">
+            <dt>Experience</dt>
+            <dd>{SITE.yearsInBusiness} years in business</dd>
+          </div>
+          <div class="facts-row">
+            <dt>Team</dt>
+            <dd>{SITE.teamSize} people</dd>
+          </div>
+          <div class="facts-row">
+            <dt>Area served</dt>
+            <dd>{SITE.areaServed}</dd>
+          </div>
+          <div class="facts-row">
+            <dt>Phone &amp; WhatsApp</dt>
+            <dd>
+              <a href={`tel:${SITE.phoneTel}`} style="font-weight:700;">{SITE.phoneDisplay}</a>
+            </dd>
+          </div>
+          <div class="facts-row">
+            <dt>Email</dt>
+            <dd>
+              <a href={`mailto:${SITE.email}`} style="font-weight:700;">{SITE.email}</a>
+            </dd>
+          </div>
+          <div class="facts-row">
+            <dt>Address</dt>
+            <dd>{SITE.addressLine1}, {SITE.addressLine2}</dd>
+          </div>
+          <div class="facts-row">
+            <dt>Hours</dt>
+            <dd>{SITE.hours}</dd>
+          </div>
+        </dl>
+
+        <div class="btn-row" style="margin-top:1.5rem;">
+          <a class="btn btn-primary" href="/enquiry">Send enquiry</a>
+          <a class="btn btn-whatsapp" href={waUrl} target="_blank" rel="noopener noreferrer">
+            <Icon name="whatsapp" size={18} />
+            <span>WhatsApp us</span>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h2 style="margin-bottom:1.1rem;">Find us</h2>
+        <div class="map-frame">
+          <iframe
+            title="Map showing Annapurna Offset at 37, Arvind Society, Narendra Nagar, Nagpur 440015"
+            src={SITE.mapsEmbedUrl}
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <p style="margin-top:0.75rem;">
+          <a class="text-link" href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer">
+            <Icon name="map-pin" size={16} />
+            <span>Open in Google Maps</span>
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-warm" aria-labelledby="about-clients-heading">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Client list</span>
+        <h2 id="about-clients-heading">Organisations listed in our brochure</h2>
+      </div>
+      <ul class="client-list">
+        {CLIENTS.map((client) => (
+          <li>{client}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+

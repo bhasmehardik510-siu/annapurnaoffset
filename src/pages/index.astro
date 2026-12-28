@@ -1,0 +1,206 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, CLIENTS, buildWhatsappUrl } from '../data/site';
+import { WORK_ITEMS } from '../data/work';
+import heroPhoto from '../assets/images/radisson-mug-building.webp';
+
+const waUrl = buildWhatsappUrl();
+const featuredWork = WORK_ITEMS.filter((item) => item.featured);
+
+const homeCategories = [
+  {
+    num: '01',
+    title: 'Stationery & print',
+    desc: 'Menu cards, visiting cards, letterheads, envelopes, invoice books, folders and registers.',
+    href: '/products#stationery',
+  },
+  {
+    num: '02',
+    title: 'Dry amenities',
+    desc: 'Dental, shaving, sewing, care and executive kits, combs, shoe shiners, slippers and DND tags.',
+    href: '/products#dry-amenities',
+  },
+  {
+    num: '03',
+    title: 'Wet amenities',
+    desc: 'Shampoo, conditioner, moisturiser, shower gel, foam bath, hair oil, hand wash and soaps.',
+    href: '/products#wet-amenities',
+  },
+  {
+    num: '04',
+    title: 'Tray amenities',
+    desc: 'Tea & coffee sachets, sugar, stirrers, coasters, glass covers, bottle tags, kettles and trays.',
+    href: '/products#tray-amenities',
+  },
+  {
+    num: '05',
+    title: 'Printed cups & packaging',
+    desc: 'Custom rigid gift boxes, die-cut packaging and branded cups made to order.',
+    href: '/products#cups-packaging',
+  },
+  {
+    num: '06',
+    title: 'Biotique hospitality range',
+    desc: 'Bottles, pump dispensers, tubes, soaps, lip balm, shave gel and toothpaste from Biotique.',
+    href: '/products#biotique',
+  },
+];
+---
+<BaseLayout
+  title="Annapurna Offset — Printing & Hospitality Supplies in Nagpur"
+  description="Printing, signage, packaging and hotel guest amenities for hotels, restaurants and cafés across Nagpur and Vidarbha. Send an enquiry or WhatsApp us."
+  canonicalPath="/"
+>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Nagpur &middot; {SITE.yearsInBusiness} years in print</span>
+        <h1>Print and guest supplies built for hospitality.</h1>
+        <p class="lede">
+          We print stationery, menus, signage and packaging and supply room amenities for hotels,
+          restaurants and cafés across Nagpur and Vidarbha.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/enquiry">
+            <span>Send enquiry</span>
+            <Icon name="arrow-right" size={18} />
+          </a>
+          <a class="btn btn-whatsapp" href={waUrl} target="_blank" rel="noopener noreferrer">
+            <Icon name="whatsapp" size={18} />
+            <span>WhatsApp us</span>
+          </a>
+        </div>
+        <div class="hero-facts">
+          <span><strong>{SITE.hours}</strong></span>
+          <span><strong>Team of {SITE.teamSize}</strong></span>
+          <span><strong>{SITE.phoneDisplay}</strong></span>
+        </div>
+      </div>
+
+      <figure class="hero-plate">
+        <div class="hero-plate-frame">
+          <Image
+            src={heroPhoto}
+            alt="Printed ceramic mug featuring Radisson Blu Hotel Nagpur resting on a printed Radisson Blu envelope"
+            widths={[480, 720, 900]}
+            sizes="(max-width: 859px) 100vw, 45vw"
+            loading="eager"
+            fetchpriority="high"
+            format="webp"
+          />
+        </div>
+        <figcaption>
+          <span>Branded mug &amp; printed envelope — Radisson Blu Hotel Nagpur</span>
+          <a href="/work" style="font-weight:700;">View gallery</a>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section-warm" aria-labelledby="categories-heading">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <span class="eyebrow">What we supply</span>
+          <h2 id="categories-heading" style="margin-top:0.5rem;">Product categories</h2>
+        </div>
+        <a class="text-link" href="/products">
+          <span>See full product list</span>
+          <Icon name="arrow-right" size={16} />
+        </a>
+      </div>
+
+      <ul class="category-index">
+        {homeCategories.map((cat) => (
+          <li class="category-row">
+            <a href={cat.href}>
+              <span class="cat-num">{cat.num}</span>
+              <span class="cat-title">{cat.title}</span>
+              <span class="cat-desc">{cat.desc}</span>
+              <span class="cat-arrow" aria-hidden="true">
+                <Icon name="arrow-right" size={18} />
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="selected-work-heading">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <span class="eyebrow">Selected work</span>
+          <h2 id="selected-work-heading" style="margin-top:0.5rem;">Recent print &amp; packaging</h2>
+        </div>
+        <a class="text-link" href="/work">
+          <span>Browse all work</span>
+          <Icon name="arrow-right" size={16} />
+        </a>
+      </div>
+
+      <div class="work-spread">
+        {featuredWork.map((item) => (
+          <figure class={`plate ${item.span}`}>
+            <a
+              class={`plate-link-wrap ${item.contain ? 'plate-btn--contain' : ''} ${item.ratio ? `plate-ratio-${item.ratio}` : ''}`}
+              href={`/work#${item.id}`}
+            >
+              <Image
+                src={item.image}
+                alt={item.alt}
+                widths={[400, 680, 960]}
+                sizes={item.span === 'span-7' || item.span === 'span-6' ? '(max-width: 719px) 100vw, 55vw' : '(max-width: 719px) 100vw, 40vw'}
+                loading="lazy"
+                format="webp"
+              />
+            </a>
+            <figcaption class="plate-meta">
+              <div class="plate-top">
+                <span class="plate-title">{item.title}</span>
+                {item.isMockup && <span class="tag">Design mockup</span>}
+              </div>
+              <span class="plate-caption">{item.caption}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-warm" aria-labelledby="clients-heading">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Selected clients</span>
+        <h2 id="clients-heading">Hospitality &amp; corporate organisations we have worked with</h2>
+      </div>
+      <ul class="client-list">
+        {CLIENTS.map((client) => (
+          <li>{client}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="cta-band" aria-labelledby="home-cta-heading">
+    <div class="container cta-band-inner">
+      <div>
+        <h2 id="home-cta-heading">Need quotes for your property?</h2>
+        <p style="margin-top:0.45rem;">
+          Tell us the items and approximate quantity. We reply during working hours ({SITE.hours}).
+        </p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/enquiry">Send enquiry</a>
+        <a class="btn btn-whatsapp" href={waUrl} target="_blank" rel="noopener noreferrer">
+          <Icon name="whatsapp" size={18} />
+          <span>WhatsApp us</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+

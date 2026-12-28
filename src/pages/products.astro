@@ -1,0 +1,214 @@
+
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { PRODUCT_GROUPS, buildWhatsappUrl } from '../data/site';
+
+import dentalKitImg from '../assets/images/prod-dental-kit.webp';
+import shavingKitImg from '../assets/images/prod-shaving-kit.webp';
+import shoeShinerImg from '../assets/images/prod-shoe-shiner.webp';
+import combImg from '../assets/images/prod-comb.webp';
+import careKitImg from '../assets/images/prod-care-kit.webp';
+import roomSlippersImg from '../assets/images/prod-room-slippers.webp';
+import soapVarietyImg from '../assets/images/prod-soap-variety.webp';
+import glycerinSoapImg from '../assets/images/prod-glycerin-soap.webp';
+import biotiqueImg from '../assets/images/prod-biotique-collection.webp';
+import giftBoxClosedImg from '../assets/images/gift-box-closed.webp';
+import giftBoxOpenImg from '../assets/images/gift-box-open.webp';
+import radissonMugImg from '../assets/images/radisson-mug-logo.webp';
+import mangoManiaImg from '../assets/images/mango-mania-menu.webp';
+
+const waUrl = buildWhatsappUrl();
+
+const galleryByGroup: Record<string, { src: ImageMetadata; alt: string; caption: string; wide?: boolean; cover?: boolean }[]> = {
+  stationery: [
+    {
+      src: mangoManiaImg,
+      alt: 'Printed yellow Mango Mania single-sheet restaurant menu listing drinks, appetisers, mains and desserts',
+      caption: 'Printed menu sheet',
+      wide: true,
+    },
+  ],
+  'dry-amenities': [
+    {
+      src: dentalKitImg,
+      alt: 'Hotel dental kit with white box, toothbrush and Colgate toothpaste tube',
+      caption: 'Dental kit (custom box)',
+    },
+    {
+      src: shavingKitImg,
+      alt: 'Hotel shaving kit with box, blue razor and Super-Max shave gel sachet',
+      caption: 'Shaving kit (custom box)',
+    },
+    {
+      src: combImg,
+      alt: 'Wrapped white hotel guest comb inside branded paper sleeve',
+      caption: 'Comb',
+    },
+    {
+      src: shoeShinerImg,
+      alt: 'Round white hotel shoe shiner sponge container with open lid',
+      caption: 'Shoe shiner',
+    },
+    {
+      src: careKitImg,
+      alt: 'Care kit containing cotton buds, nail file and cotton pads',
+      caption: 'Care kit',
+    },
+    {
+      src: roomSlippersImg,
+      alt: 'Pair of white closed-toe hotel room slippers',
+      caption: 'Room slippers',
+    },
+  ],
+  'wet-amenities': [
+    {
+      src: glycerinSoapImg,
+      alt: 'Translucent amber, red and green glycerin guest soap bars',
+      caption: 'Glycerin soaps',
+      wide: true,
+      cover: true,
+    },
+    {
+      src: soapVarietyImg,
+      alt: 'Assortment of wrapped and boxed hotel guest soaps in multiple shapes and colours',
+      caption: 'Custom soap shapes & wraps',
+      wide: true,
+      cover: true,
+    },
+  ],
+  'cups-packaging': [
+    {
+      src: giftBoxClosedImg,
+      alt: 'Blush square rigid gift box with gold-foil geometric window die-cut lid',
+      caption: 'Rigid die-cut gift box',
+      cover: true,
+    },
+    {
+      src: giftBoxOpenImg,
+      alt: 'Open cream rigid gift box showing tissue paper liner and brown satin ribbon tie',
+      caption: 'Box interior & ribbon tie',
+      cover: true,
+    },
+    {
+      src: radissonMugImg,
+      alt: 'White ceramic coffee mug printed with Radisson Blu Nagpur logo',
+      caption: 'Printed ceramic mug',
+      wide: true,
+      cover: true,
+    },
+  ],
+  biotique: [
+    {
+      src: biotiqueImg,
+      alt: 'Biotique Advanced Ayurveda hotel tubes and wrapped soap arranged in hospitality bathroom setting',
+      caption: 'Biotique Advanced Ayurveda amenities',
+      wide: true,
+      cover: true,
+    },
+  ],
+};
+---
+<BaseLayout
+  title="Products & Hotel Amenities — Annapurna Offset, Nagpur"
+  description="Stationery, dry amenities, wet amenities, tray amenities, printed cups and packaging, and the Biotique hospitality range supplied by Annapurna Offset."
+  canonicalPath="/products"
+>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Catalogue</span>
+      <h1>Products &amp; amenities</h1>
+      <p class="lede">
+        Every range below is supplied to hotels, restaurants and cafés in Nagpur and Vidarbha.
+        Choose a category to send an enquiry for samples, custom branding or bulk quantities.
+      </p>
+      <nav class="jump-nav" aria-label="Product categories">
+        {PRODUCT_GROUPS.map((group) => (
+          <a href={`#${group.id}`}>{group.title}</a>
+        ))}
+      </nav>
+    </div>
+  </section>
+
+  {PRODUCT_GROUPS.map((group) => {
+    const photos = galleryByGroup[group.id] || [];
+    return (
+      <section class="product-section" id={group.id} aria-labelledby={`${group.id}-heading`}>
+        <div class={`container ${photos.length ? 'product-layout' : ''}`}>
+          <div class="product-info">
+            <h2 id={`${group.id}-heading`}>{group.title}</h2>
+            <p class="lede">{group.summary}</p>
+
+            {group.items && (
+              <ul class="spec-list">
+                {group.items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            )}
+
+            {group.sections &&
+              group.sections.map((sub) => (
+                <div>
+                  <h3 class="spec-subhead">{sub.heading}</h3>
+                  <ul class="spec-list">
+                    {sub.items.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+
+            {group.note && <p class="product-note">{group.note}</p>}
+
+            <div style="padding-top:0.5rem;">
+              <a
+                class="btn btn-primary btn-sm"
+                href={`/enquiry?category=${encodeURIComponent(group.enquiryCategory)}`}
+              >
+                <span>Enquire about {group.title.toLowerCase()}</span>
+                <Icon name="arrow-right" size={16} />
+              </a>
+            </div>
+          </div>
+
+          {photos.length > 0 && (
+            <div class="product-gallery">
+              {photos.map((photo) => (
+                <figure class={`${photo.wide ? 'wide' : ''} ${photo.cover ? 'cover' : ''}`}>
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    widths={[360, 640]}
+                    sizes="(max-width: 859px) 48vw, 24vw"
+                    loading="lazy"
+                    format="webp"
+                  />
+                  <figcaption>{photo.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+    );
+  })}
+
+  <section class="cta-band">
+    <div class="container cta-band-inner">
+      <div>
+        <h2>Need more than one category?</h2>
+        <p style="margin-top:0.45rem;">Send a combined list and we will get back to you during working hours.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/enquiry?category=Multiple%20categories">Send enquiry</a>
+        <a class="btn btn-whatsapp" href={waUrl} target="_blank" rel="noopener noreferrer">
+          <Icon name="whatsapp" size={18} />
+          <span>WhatsApp us</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
