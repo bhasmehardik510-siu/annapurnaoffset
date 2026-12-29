@@ -1,0 +1,194 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import {
+  ASSOCIATION_SHOWCASES,
+  getItemEnquiryCategory,
+  getWorkItemById,
+  type WorkItem,
+} from '../data/work';
+
+interface Props {
+  sectionId?: string;
+  eyebrow?: string;
+  heading?: string;
+  lede?: string;
+  warm?: boolean;
+  showAllWorkLink?: boolean;
+}
+
+const {
+  sectionId = 'featured-associations',
+  eyebrow = 'Key associations',
+  heading = 'Print & hospitality work for leading venues',
+  lede = 'Selected deliverables produced for hotel properties, banquet halls and dining venues across Nagpur and Maharashtra. Select any partner to filter their full work archive.',
+  warm = false,
+  showAllWorkLink = true,
+} = Astro.props;
+
+const shortActionLabel: Record<string, string> = {
+  'radisson-blu': 'View Radisson Blu work',
+  essentia: 'View Essentia work',
+  'romeo-lane': 'View Romeo Lane work',
+  'farzi-cafe': 'View Farzi Cafe work',
+};
+
+// Full-bleed ceramic photos & square solid-field vinyls keep cover; graphic print pieces always contain on warm paper mat.
+const coverOkIds = new Set([
+  'radisson-mug-building',
+  'radisson-mug-logo',
+  'radisson-tck-vinyl',
+]);
+
+const shotLinkClass = (item: WorkItem) =>
+  `dossier-shot-link ${coverOkIds.has(item.id) ? 'dossier-shot-link--cover' : 'dossier-shot-link--contain'}`;
+
+const dossiers = ASSOCIATION_SHOWCASES.map((showcase, index) => {
+  const heroItem = getWorkItemById(showcase.heroItemId);
+  const extraItems = showcase.sampleItemIds
+    .filter((id) => id !== showcase.heroItemId)
+    .map((id) => getWorkItemById(id))
+    .filter((item): item is WorkItem => Boolean(item))
+    .slice(0, 2);
+
+  const allItems = [heroItem, ...extraItems].filter((item): item is WorkItem => Boolean(item));
+  const formatSpecs = Array.from(
+    new Set(allItems.map((item) => item.formatSpec).filter((spec): spec is string => Boolean(spec)))
+  );
+  const enquiryCategory = heroItem ? getItemEnquiryCategory(heroItem) : '';
+
+  return {
+    indexNum: String(index + 1).padStart(2, '0'),
+    showcase,
+    heroItem,
+    extraItems,
+    formatSpecs,
+    enquiryCategory,
+    actionLabel: shortActionLabel[showcase.id] || `View ${showcase.name} work`,
+    isReverse: index % 2 === 1,
+  };
+});
+---
+
+<section class={`section ${warm ? 'section-warm' : ''}`} id={sectionId} aria-labelledby={`${sectionId}-heading`}>
+  <div class="container">
+    <div class="section-head section-head--split" data-reveal>
+      <div>
+        <span class="eyebrow">{eyebrow}</span>
+        <h2 id={`${sectionId}-heading`} style="margin-top:0.5rem;">{heading}</h2>
+        <p class="lede" style="margin-top:0.55rem;">{lede}</p>
+      </div>
+      {showAllWorkLink && (
+        <a class="text-link" href="/work">
+          <span>Browse all 25 work items</span>
+          <Icon name="arrow-right" size={16} />
+        </a>
+      )}
+    </div>
+
+    <div class="dossier-stack">
+      {dossiers.map((d) => (
+        <article
+          class={`dossier-entry ${d.isReverse ? 'dossier-entry--reverse' : ''}`}
+          data-reveal
+        >
+          <div class="dossier-copy">
+            <div class="dossier-kicker">
+              <span class="plate-index">ASSOCIATION {d.indexNum}</span>
+              <span class="dossier-location">{d.showcase.location}</span>
+            </div>
+
+            <h3>{d.showcase.name}</h3>
+            <p class="dossier-tagline">{d.showcase.tagline}</p>
+            <p class="dossier-summary">{d.showcase.deliverablesSummary}</p>
+
+            {d.formatSpecs.length > 0 && (
+              <div class="dossier-tags" aria-label="Printed formats">
+                {d.formatSpecs.map((spec) => (
+                  <span class="tag tag-subtle">{spec}</span>
+                ))}
+              </div>
+            )}
+
+            <div class="dossier-actions">
+              <a
+                class="btn btn-outline btn-sm"
+                href={`/work?client=${encodeURIComponent(d.showcase.workFilter)}`}
+              >
+                <span>{d.actionLabel}</span>
+                <Icon name="arrow-right" size={16} />
+              </a>
+              {d.enquiryCategory && (
+                <a
+                  class="text-link"
+                  href={`/enquiry?category=${encodeURIComponent(d.enquiryCategory)}`}
+                >
+                  <span>Enquire about similar</span>
+                </a>
+              )}
+            </div>
+          </div>
+
+          {d.heroItem && (
+            <div
+              class={`dossier-visuals ${
+                d.extraItems.length > 0 ? 'dossier-visuals--multi' : 'dossier-visuals--single'
+              }`}
+            >
+              <figure class="dossier-shot">
+                <div class="press-crop">
+                  <div class="press-crop-inner">
+                    <a
+                      class={shotLinkClass(d.heroItem)}
+                      href={`/work?client=${encodeURIComponent(d.showcase.workFilter)}#${d.heroItem.id}`}
+                    >
+                      <Image
+                        src={d.heroItem.image}
+                        alt={d.heroItem.alt}
+                        widths={[420, 720, 1080]}
+                        sizes={
+                          d.extraItems.length > 0
+                            ? '(max-width: 519px) 92vw, (max-width: 859px) 52vw, 32vw'
+                            : '(max-width: 859px) 92vw, 48vw'
+                        }
+                        loading="lazy"
+                        format="webp"
+                      />
+                    </a>
+                  </div>
+                </div>
+                <figcaption>
+                  {d.heroItem.formatSpec ? `${d.heroItem.formatSpec} — ` : ''}
+                  {d.heroItem.title}
+                </figcaption>
+              </figure>
+
+              {d.extraItems.length > 0 && (
+                <div class="dossier-subgrid">
+                  {d.extraItems.map((sub) => (
+                    <figure class="dossier-shot">
+                      <a
+                        class={shotLinkClass(sub)}
+                        href={`/work?client=${encodeURIComponent(d.showcase.workFilter)}#${sub.id}`}
+                      >
+                        <Image
+                          src={sub.image}
+                          alt={sub.alt}
+                          widths={[320, 560]}
+                          sizes="(max-width: 519px) 46vw, (max-width: 859px) 34vw, 18vw"
+                          loading="lazy"
+                          format="webp"
+                        />
+                      </a>
+                      <figcaption>{sub.formatSpec || sub.title}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

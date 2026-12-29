@@ -2,97 +2,189 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
-import { SITE, buildWhatsappUrl } from '../data/site';
-import { WORK_CATEGORIES, WORK_ITEMS, getEnquiryCategory } from '../data/work';
+import '../styles/catalogue.css';
+import { buildWhatsappUrl } from '../data/site';
+import {
+  WORK_CATEGORIES,
+  CLIENT_FILTERS,
+  WORK_ITEMS,
+  getItemEnquiryCategory,
+} from '../data/work';
 
 const waUrl = buildWhatsappUrl();
+const totalItems = WORK_ITEMS.length;
 ---
 <BaseLayout
   title="Work Gallery — Annapurna Offset, Nagpur"
-  description="Browse printing, signage, menus, branded merchandise and packaging produced by Annapurna Offset in Nagpur. Tap any photo to enlarge."
+  description="Browse printing, standees, sunboards, vinyls, signage, menus, branded merchandise and packaging produced by Annapurna Offset in Nagpur. Tap any plate to enlarge."
   canonicalPath="/work"
 >
   <section class="page-hero">
     <div class="container">
-      <span class="eyebrow">Portfolio</span>
+      <span class="eyebrow">Portfolio &amp; press plates</span>
       <h1>Our work</h1>
       <p class="lede">
-        Real photographs of printed work, signage and packaging from our press, plus concept
-        renders clearly labelled as design mockups. Tap any image to inspect it larger.
+        Real print runs, hospitality standees, sunboards, vinyls, menus, signage and packaging from
+        our press, plus concept renders clearly labelled as design mockups. Tap any plate to inspect
+        it larger.
       </p>
+      <div class="press-notice-strip">
+        <span class="press-notice-lead">
+          <Icon name="camera" size={16} />
+          <span>More press &amp; hospitality work arriving soon</span>
+        </span>
+        <span>New print deliverables and press-floor equipment photography are added continuously.</span>
+        <span class="press-notice-tag">{totalItems} plates live</span>
+      </div>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <div class="filter-row">
-        <div class="filter-bar" role="group" aria-label="Filter work by category">
-          {WORK_CATEGORIES.map((cat, idx) => (
-            <button
-              type="button"
-              class="filter-btn"
-              data-filter={cat.id}
-              aria-pressed={idx === 0 ? 'true' : 'false'}
-            >
-              {cat.label}
-            </button>
-          ))}
+      <div class="work-filter-desk" aria-label="Work gallery filters">
+        <div class="work-filter-head">
+          <div class="work-filter-status-wrap">
+            <span class="plate-index" aria-hidden="true">Press filter desk</span>
+            <p class="filter-count" aria-live="polite" data-filter-status>
+              Showing {totalItems} of {totalItems} plates
+            </p>
+          </div>
+          <button
+            type="button"
+            class="filter-reset-btn"
+            data-reset-filters
+            hidden
+          >
+            <Icon name="close" size={15} />
+            <span>Show all work</span>
+          </button>
         </div>
-        <p class="filter-count" aria-live="polite" data-filter-status>
-          Showing {WORK_ITEMS.length} items
-        </p>
+
+        <div class="work-filter-groups">
+          <div class="work-filter-group">
+            <span class="filter-group-label" id="format-filter-label">Print category</span>
+            <div class="filter-bar" role="group" aria-labelledby="format-filter-label">
+              {WORK_CATEGORIES.map((cat, idx) => (
+                <button
+                  type="button"
+                  class="filter-btn"
+                  data-filter={cat.id}
+                  aria-pressed={idx === 0 ? 'true' : 'false'}
+                >
+                  {cat.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div class="work-filter-group">
+            <span class="filter-group-label" id="partner-filter-label">Partner &amp; association</span>
+            <div class="partner-filter-bar" role="group" aria-labelledby="partner-filter-label">
+              {CLIENT_FILTERS.map((partner, idx) => (
+                <button
+                  type="button"
+                  class="filter-btn filter-btn--partner"
+                  data-client-filter={partner.id}
+                  aria-pressed={idx === 0 ? 'true' : 'false'}
+                >
+                  {partner.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="work-spread" data-work-grid>
-        {WORK_ITEMS.map((item) => (
-          <figure
-            class={`plate ${item.span}`}
-            id={item.id}
-            data-category={item.category}
-            data-work-item
-          >
-            <button
-              type="button"
-              class={`plate-btn ${item.contain ? 'plate-btn--contain' : ''} ${item.ratio ? `plate-ratio-${item.ratio}` : ''}`}
-              data-lightbox-open={item.id}
-              data-title={item.title}
-              data-caption={item.caption}
-              data-category-label={item.categoryLabel}
-              data-enquiry-category={getEnquiryCategory(item.category)}
-              data-mockup={item.isMockup ? 'true' : 'false'}
-              data-alt={item.alt}
-              aria-label={`Enlarge image: ${item.title}${item.isMockup ? ' (Design mockup)' : ''}`}
+        {WORK_ITEMS.map((item, idx) => {
+          const plateNum = String(idx + 1).padStart(2, '0');
+          return (
+            <figure
+              class={`plate ${item.span}`}
+              id={item.id}
+              data-category={item.category}
+              data-client={item.clientId || 'unbranded'}
+              data-work-item
             >
-              <Image
-                src={item.image}
-                alt={item.alt}
-                widths={[400, 720, 1100]}
-                sizes={item.span === 'span-7' || item.span === 'span-6' ? '(max-width: 719px) 100vw, 55vw' : '(max-width: 719px) 100vw, 40vw'}
-                loading="lazy"
-                format="webp"
-              />
-            </button>
-            <figcaption class="plate-meta">
-              <div class="plate-action-row">
-                <div class="plate-top">
-                  <span class="plate-title">{item.title}</span>
-                  {item.isMockup && <span class="tag">Design mockup</span>}
-                  <span class="tag tag-subtle">{item.categoryLabel}</span>
-                </div>
-                <span class="plate-zoom-cue" aria-hidden="true">
-                  <Icon name="expand" size={14} />
-                  <span>Enlarge</span>
+              <div class="plate-head">
+                <span class="plate-index">PLATE {plateNum}</span>
+                <span class="plate-reg-mark" aria-hidden="true">
+                  <Icon name="registration" size={12} />
+                  <span>{item.categoryLabel}</span>
                 </span>
               </div>
-              <span class="plate-caption">{item.caption}</span>
-            </figcaption>
-          </figure>
-        ))}
+
+              <div class="plate-frame-mat">
+                <span class="trim-tick trim-tick--tl" aria-hidden="true"></span>
+                <span class="trim-tick trim-tick--tr" aria-hidden="true"></span>
+                <span class="trim-tick trim-tick--bl" aria-hidden="true"></span>
+                <span class="trim-tick trim-tick--br" aria-hidden="true"></span>
+                <button
+                  type="button"
+                  class={`plate-btn ${item.contain ? 'plate-btn--contain' : ''} ${item.ratio ? `plate-ratio-${item.ratio}` : ''}`}
+                  data-lightbox-open={item.id}
+                  data-plate-num={plateNum}
+                  data-title={item.title}
+                  data-caption={item.caption}
+                  data-category-label={item.categoryLabel}
+                  data-client-name={item.clientName || ''}
+                  data-format-spec={item.formatSpec || ''}
+                  data-enquiry-category={getItemEnquiryCategory(item)}
+                  data-mockup={item.isMockup ? 'true' : 'false'}
+                  data-alt={item.alt}
+                  aria-label={`Enlarge image: ${item.title}${item.isMockup ? ' (Design mockup)' : ''}`}
+                >
+                  <Image
+                    src={item.image}
+                    alt={item.alt}
+                    widths={[400, 720, 1100]}
+                    sizes={item.span === 'span-7' || item.span === 'span-6' ? '(max-width: 719px) 100vw, 55vw' : '(max-width: 719px) 100vw, 40vw'}
+                    loading={idx < 2 ? 'eager' : 'lazy'}
+                    format="webp"
+                  />
+                </button>
+              </div>
+
+              <figcaption class="plate-meta">
+                <div class="plate-action-row">
+                  <span class="plate-title">{item.title}</span>
+                  <span class="plate-zoom-cue" aria-hidden="true">
+                    <Icon name="expand" size={14} />
+                    <span>Enlarge</span>
+                  </span>
+                </div>
+                <div class="plate-tags">
+                  {item.isMockup && <span class="tag">Design mockup</span>}
+                  {item.clientName && <span class="tag tag-client">{item.clientName}</span>}
+                  {item.formatSpec && item.formatSpec !== 'Design mockup' && (
+                    <span class="tag tag-spec">{item.formatSpec}</span>
+                  )}
+                  <span class="tag tag-subtle">{item.categoryLabel}</span>
+                </div>
+                <span class="plate-caption">{item.caption}</span>
+              </figcaption>
+            </figure>
+          );
+        })}
+      </div>
+
+      <div class="work-empty-state" data-work-empty role="status" hidden>
+        <h2>No print plates match this filter combination</h2>
+        <p data-empty-desc>
+          This category and partner combination currently has no plates shown here. Reset the
+          filters to view all {totalItems} work plates, or enquire about a custom run.
+        </p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary btn-sm" data-empty-reset>
+            Show all work
+          </button>
+          <a class="btn btn-outline btn-sm" href="/enquiry">Enquire about custom print</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="cta-band">
+  <section class="cta-band" data-reveal>
     <div class="container cta-band-inner">
       <div>
         <h2>Planning a similar print run?</h2>
@@ -111,7 +203,10 @@ const waUrl = buildWhatsappUrl();
   <dialog class="lightbox" id="work-lightbox" aria-labelledby="lightbox-title">
     <div class="lightbox-inner">
       <div class="lightbox-bar">
-        <span class="lightbox-count" data-lightbox-count>1 / 1</span>
+        <div class="lightbox-bar-meta">
+          <span class="lightbox-count" data-lightbox-count>1 / 1</span>
+          <span class="lightbox-plate-id" data-lightbox-plate>PLATE 01</span>
+        </div>
         <div class="lightbox-actions">
           <button type="button" class="icon-btn" data-lightbox-prev aria-label="Previous image">
             <Icon name="chevron-left" size={20} />
@@ -134,6 +229,7 @@ const waUrl = buildWhatsappUrl();
               <h2 id="lightbox-title" data-lightbox-title></h2>
               <span class="tag" data-lightbox-mockup hidden>Design mockup</span>
             </div>
+            <p class="lightbox-subtitle" data-lightbox-meta hidden></p>
             <p class="plate-caption" data-lightbox-caption style="margin-top:0.25rem;"></p>
           </div>
           <a class="btn btn-primary btn-sm" href="/enquiry" data-lightbox-enquire>
@@ -146,9 +242,29 @@ const waUrl = buildWhatsappUrl();
   </dialog>
 
   <script>
-    const filterButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+    const categoryButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+    const partnerButtons = Array.from(
+      document.querySelectorAll<HTMLButtonElement>('[data-client-filter]')
+    );
     const workFigures = Array.from(document.querySelectorAll<HTMLElement>('[data-work-item]'));
     const filterStatus = document.querySelector<HTMLElement>('[data-filter-status]');
+    const resetBtn = document.querySelector<HTMLButtonElement>('[data-reset-filters]');
+    const emptyBox = document.querySelector<HTMLElement>('[data-work-empty]');
+    const emptyResetBtn = document.querySelector<HTMLButtonElement>('[data-empty-reset]');
+    const emptyDesc = document.querySelector<HTMLElement>('[data-empty-desc]');
+
+    const validCategories = new Set(
+      categoryButtons.map((b) => b.dataset.filter).filter((v): v is string => Boolean(v))
+    );
+    const validClients = new Set(
+      partnerButtons.map((b) => b.dataset.clientFilter).filter((v): v is string => Boolean(v))
+    );
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const totalCount = workFigures.length;
+
+    let activeCategory = 'all';
+    let activeClient = 'all';
 
     const getVisibleButtons = () =>
       workFigures
@@ -156,29 +272,136 @@ const waUrl = buildWhatsappUrl();
         .map((fig) => fig.querySelector<HTMLButtonElement>('[data-lightbox-open]'))
         .filter((btn): btn is HTMLButtonElement => Boolean(btn));
 
-    filterButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const selected = btn.dataset.filter || 'all';
-        filterButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-        let count = 0;
-        workFigures.forEach((fig) => {
-          const match = selected === 'all' || fig.dataset.category === selected;
-          fig.hidden = !match;
-          if (match) count += 1;
-        });
-        if (filterStatus) {
-          filterStatus.textContent = `Showing ${count} ${count === 1 ? 'item' : 'items'}`;
+    const getActiveLabel = (buttons: HTMLButtonElement[], attr: 'filter' | 'clientFilter', val: string) => {
+      const btn = buttons.find((b) => b.dataset[attr] === val);
+      return btn?.textContent?.trim() || val;
+    };
+
+    const syncUrl = () => {
+      const url = new URL(window.location.href);
+      if (activeCategory !== 'all') {
+        url.searchParams.set('category', activeCategory);
+      } else {
+        url.searchParams.delete('category');
+      }
+      if (activeClient !== 'all') {
+        url.searchParams.set('client', activeClient);
+      } else {
+        url.searchParams.delete('client');
+      }
+      url.hash = '';
+      window.history.replaceState(null, '', url.pathname + url.search);
+    };
+
+    const applyFilters = (animate: boolean, updateHistory: boolean) => {
+      categoryButtons.forEach((b) =>
+        b.setAttribute('aria-pressed', String((b.dataset.filter || 'all') === activeCategory))
+      );
+      partnerButtons.forEach((b) =>
+        b.setAttribute('aria-pressed', String((b.dataset.clientFilter || 'all') === activeClient))
+      );
+
+      let count = 0;
+      workFigures.forEach((fig) => {
+        const matchCat = activeCategory === 'all' || fig.dataset.category === activeCategory;
+        const matchClient = activeClient === 'all' || fig.dataset.client === activeClient;
+        const match = matchCat && matchClient;
+        const wasHidden = fig.hidden;
+        fig.hidden = !match;
+        if (match) {
+          count += 1;
+          if (animate && !reducedMotion && (wasHidden || activeCategory !== 'all' || activeClient !== 'all')) {
+            fig.classList.remove('is-entering');
+            void fig.offsetWidth;
+            fig.classList.add('is-entering');
+          }
+        } else {
+          fig.classList.remove('is-entering');
         }
+      });
+
+      const activeLabels: string[] = [];
+      if (activeCategory !== 'all') {
+        activeLabels.push(getActiveLabel(categoryButtons, 'filter', activeCategory));
+      }
+      if (activeClient !== 'all') {
+        activeLabels.push(getActiveLabel(partnerButtons, 'clientFilter', activeClient));
+      }
+
+      if (filterStatus) {
+        if (activeCategory === 'all' && activeClient === 'all') {
+          filterStatus.textContent = `Showing ${count} of ${totalCount} plates`;
+        } else {
+          filterStatus.textContent = `Showing ${count} ${count === 1 ? 'plate' : 'plates'} · ${activeLabels.join(' · ')}`;
+        }
+      }
+
+      const isFiltered = activeCategory !== 'all' || activeClient !== 'all';
+      if (resetBtn) resetBtn.hidden = !isFiltered;
+      if (emptyBox) emptyBox.hidden = count > 0;
+      if (emptyDesc && count === 0 && activeLabels.length) {
+        emptyDesc.textContent = `No plates match "${activeLabels.join(' + ')}" yet. Reset the filters to browse all ${totalCount} plates, or enquire about a custom print run.`;
+      }
+
+      if (updateHistory) {
+        syncUrl();
+      }
+    };
+
+    workFigures.forEach((fig) => {
+      fig.addEventListener('animationend', () => fig.classList.remove('is-entering'));
+    });
+
+    // Apply ?category= and ?client= from initial URL
+    const initialParams = new URLSearchParams(window.location.search);
+    const paramCat = initialParams.get('category')?.trim().toLowerCase();
+    const paramClient = initialParams.get('client')?.trim().toLowerCase();
+    if (paramCat && validCategories.has(paramCat)) {
+      activeCategory = paramCat;
+    }
+    if (paramClient && validClients.has(paramClient)) {
+      activeClient = paramClient;
+    }
+    if (activeCategory !== 'all' || activeClient !== 'all') {
+      applyFilters(false, false);
+    }
+
+    categoryButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.dataset.filter || 'all';
+        applyFilters(true, true);
       });
     });
 
+    partnerButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeClient = btn.dataset.clientFilter || 'all';
+        applyFilters(true, true);
+      });
+    });
+
+    const resetAllFilters = () => {
+      activeCategory = 'all';
+      activeClient = 'all';
+      applyFilters(true, true);
+    };
+
+    resetBtn?.addEventListener('click', resetAllFilters);
+    emptyResetBtn?.addEventListener('click', () => {
+      resetAllFilters();
+      categoryButtons[0]?.focus();
+    });
+
+    // Lightbox dialog
     const dialog = document.getElementById('work-lightbox') as HTMLDialogElement | null;
     const lbImg = dialog?.querySelector<HTMLImageElement>('[data-lightbox-img]');
     const lbTitle = dialog?.querySelector<HTMLElement>('[data-lightbox-title]');
+    const lbMeta = dialog?.querySelector<HTMLElement>('[data-lightbox-meta]');
     const lbCaption = dialog?.querySelector<HTMLElement>('[data-lightbox-caption]');
     const lbMockup = dialog?.querySelector<HTMLElement>('[data-lightbox-mockup]');
     const lbEnquire = dialog?.querySelector<HTMLAnchorElement>('[data-lightbox-enquire]');
     const lbCount = dialog?.querySelector<HTMLElement>('[data-lightbox-count]');
+    const lbPlate = dialog?.querySelector<HTMLElement>('[data-lightbox-plate]');
     const btnPrev = dialog?.querySelector<HTMLButtonElement>('[data-lightbox-prev]');
     const btnNext = dialog?.querySelector<HTMLButtonElement>('[data-lightbox-next]');
     const btnClose = dialog?.querySelector<HTMLButtonElement>('[data-lightbox-close]');
@@ -199,6 +422,20 @@ const waUrl = buildWhatsappUrl();
       lbTitle.textContent = trigger.dataset.title || '';
       lbCaption.textContent = trigger.dataset.caption || '';
       lbMockup.hidden = trigger.dataset.mockup !== 'true';
+      if (lbPlate) {
+        lbPlate.textContent = `PLATE ${trigger.dataset.plateNum || '01'}`;
+      }
+      if (lbMeta) {
+        const metaParts = [
+          trigger.dataset.clientName,
+          trigger.dataset.formatSpec && trigger.dataset.formatSpec !== 'Design mockup'
+            ? trigger.dataset.formatSpec
+            : '',
+          trigger.dataset.categoryLabel,
+        ].filter((part): part is string => Boolean(part && part.trim()));
+        lbMeta.textContent = metaParts.join(' · ');
+        lbMeta.hidden = metaParts.length === 0;
+      }
       if (lbEnquire) {
         const cat = trigger.dataset.enquiryCategory || '';
         lbEnquire.href = cat ? `/enquiry?category=${encodeURIComponent(cat)}` : '/enquiry';
@@ -236,4 +473,3 @@ const waUrl = buildWhatsappUrl();
     });
   </script>
 </BaseLayout>
-

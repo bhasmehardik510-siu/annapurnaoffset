@@ -1,9 +1,9 @@
-
 ---
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
+import '../styles/catalogue.css';
 import { PRODUCT_GROUPS, buildWhatsappUrl } from '../data/site';
 
 import dentalKitImg from '../assets/images/prod-dental-kit.webp';
@@ -17,18 +17,79 @@ import glycerinSoapImg from '../assets/images/prod-glycerin-soap.webp';
 import biotiqueImg from '../assets/images/prod-biotique-collection.webp';
 import giftBoxClosedImg from '../assets/images/gift-box-closed.webp';
 import giftBoxOpenImg from '../assets/images/gift-box-open.webp';
-import radissonMugImg from '../assets/images/radisson-mug-logo.webp';
+import radissonMugBuildingImg from '../assets/images/radisson-mug-building.webp';
+import radissonMugLogoImg from '../assets/images/radisson-mug-logo.webp';
 import mangoManiaImg from '../assets/images/mango-mania-menu.webp';
+
+import radissonBreakfastPosterImg from '../assets/images/radisson-breakfast-poster.webp';
+import radissonOnamFeastImg from '../assets/images/radisson-onam-feast.webp';
+import radissonNewYearCreativeImg from '../assets/images/radisson-new-year-creative.webp';
+import essentiaKarwaChauthImg from '../assets/images/essentia-karwa-chauth-print.webp';
+
+import essentiaDimsumStandeeImg from '../assets/images/essentia-dimsum-standee.webp';
+import essentiaSizzlerStandeeImg from '../assets/images/essentia-sizzler-standee.webp';
+import essentiaBanquetSunboardImg from '../assets/images/essentia-banquet-sunboard.webp';
+import romeoLaneBannerImg from '../assets/images/romeo-lane-banner.webp';
+import radissonTckVinylImg from '../assets/images/radisson-tck-vinyl.webp';
+import radissonEthylVinylImg from '../assets/images/radisson-ethyl-vinyl.webp';
+import farziLicenceBoardImg from '../assets/images/farzi-licence-board.webp';
 
 const waUrl = buildWhatsappUrl();
 
-const galleryByGroup: Record<string, { src: ImageMetadata; alt: string; caption: string; wide?: boolean; cover?: boolean }[]> = {
+interface GalleryPhoto {
+  src: ImageMetadata;
+  alt: string;
+  caption: string;
+  partner?: string;
+  wide?: boolean;
+  cover?: boolean;
+  tall?: boolean;
+  square?: boolean;
+  banner?: boolean;
+  containTint?: boolean;
+}
+
+const galleryByGroup: Record<string, GalleryPhoto[]> = {
   stationery: [
     {
       src: mangoManiaImg,
       alt: 'Printed yellow Mango Mania single-sheet restaurant menu listing drinks, appetisers, mains and desserts',
-      caption: 'Printed menu sheet',
+      caption: 'Printed single-sheet restaurant menu',
+      partner: 'Restaurant Print',
       wide: true,
+      containTint: true,
+    },
+    {
+      src: radissonBreakfastPosterImg,
+      alt: 'Cream framed poster for Radisson Blu Nagpur and The Creative Kitchen showing breakfast period chart',
+      caption: 'Breakfast timings dining poster',
+      partner: 'Radisson Blu Nagpur (TCK)',
+      tall: true,
+      containTint: true,
+    },
+    {
+      src: radissonOnamFeastImg,
+      alt: 'Sunboard dining creative for Radisson Blu Nagpur and TCK titled Celebrate Onam Feast with banana-leaf sadhya spread',
+      caption: 'Onam Sadhya dining creative',
+      partner: 'Radisson Blu Nagpur (TCK)',
+      tall: true,
+      containTint: true,
+    },
+    {
+      src: radissonNewYearCreativeImg,
+      alt: 'Gold and cream New Year Celebrations print for Radisson Blu Nagpur listing dining packages across TCK, Indiya Oye and Ni Hao',
+      caption: 'New Year dining tariff print',
+      partner: 'Radisson Blu Nagpur',
+      tall: true,
+      containTint: true,
+    },
+    {
+      src: essentiaKarwaChauthImg,
+      alt: 'Festive event print for Essentia Nagpur titled A Tradition Worth Cherishing showing a Karwa Chauth thali',
+      caption: 'Seasonal dining event print',
+      partner: 'Essentia Nagpur',
+      tall: true,
+      containTint: true,
     },
   ],
   'dry-amenities': [
@@ -45,7 +106,7 @@ const galleryByGroup: Record<string, { src: ImageMetadata; alt: string; caption:
     {
       src: combImg,
       alt: 'Wrapped white hotel guest comb inside branded paper sleeve',
-      caption: 'Comb',
+      caption: 'Comb in printed sleeve',
     },
     {
       src: shoeShinerImg,
@@ -67,7 +128,7 @@ const galleryByGroup: Record<string, { src: ImageMetadata; alt: string; caption:
     {
       src: glycerinSoapImg,
       alt: 'Translucent amber, red and green glycerin guest soap bars',
-      caption: 'Glycerin soaps',
+      caption: 'Glycerin guest soaps',
       wide: true,
       cover: true,
     },
@@ -81,21 +142,32 @@ const galleryByGroup: Record<string, { src: ImageMetadata; alt: string; caption:
   ],
   'cups-packaging': [
     {
+      src: radissonMugBuildingImg,
+      alt: 'White ceramic mug printed with an evening photograph of Radisson Blu Hotel Nagpur resting on a printed Radisson Blu envelope',
+      caption: 'Photo-printed ceramic mug & printed envelope',
+      partner: 'Radisson Blu Nagpur',
+      wide: true,
+      cover: true,
+    },
+    {
       src: giftBoxClosedImg,
       alt: 'Blush square rigid gift box with gold-foil geometric window die-cut lid',
       caption: 'Rigid die-cut gift box',
+      partner: 'Custom Packaging',
       cover: true,
     },
     {
       src: giftBoxOpenImg,
       alt: 'Open cream rigid gift box showing tissue paper liner and brown satin ribbon tie',
-      caption: 'Box interior & ribbon tie',
+      caption: 'Box interior & satin ribbon tie',
+      partner: 'Custom Packaging',
       cover: true,
     },
     {
-      src: radissonMugImg,
+      src: radissonMugLogoImg,
       alt: 'White ceramic coffee mug printed with Radisson Blu Nagpur logo',
-      caption: 'Printed ceramic mug',
+      caption: 'Printed ceramic logo mug',
+      partner: 'Radisson Blu Nagpur',
       wide: true,
       cover: true,
     },
@@ -104,114 +176,376 @@ const galleryByGroup: Record<string, { src: ImageMetadata; alt: string; caption:
     {
       src: biotiqueImg,
       alt: 'Biotique Advanced Ayurveda hotel tubes and wrapped soap arranged in hospitality bathroom setting',
-      caption: 'Biotique Advanced Ayurveda amenities',
+      caption: 'Biotique Advanced Ayurveda hospitality amenities',
+      partner: 'Biotique Range',
       wide: true,
       cover: true,
     },
   ],
 };
+
+const signageShowcaseGallery: GalleryPhoto[] = [
+  {
+    src: essentiaDimsumStandeeImg,
+    alt: 'Printed 3 by 2 ft standee for Essentia Luxury Hotel and Convention Nagpur showing bamboo dim sum steamer',
+    caption: '3 × 2 ft Dimsum Menu standee',
+    partner: 'Essentia Nagpur',
+    tall: true,
+    containTint: true,
+  },
+  {
+    src: essentiaSizzlerStandeeImg,
+    alt: 'Dark food-photography 3 by 2 ft standee for Essentia Nagpur titled A Carnival of Sizzles',
+    caption: '3 × 2 ft Sizzler Carnival standee',
+    partner: 'Essentia Nagpur',
+    tall: true,
+    containTint: true,
+  },
+  {
+    src: romeoLaneBannerImg,
+    alt: 'Wide deep-navy banner for Romeo Lane Estd. 2019 Nagpur displaying interior dining photographs and script logo',
+    caption: 'Large-format venue banner',
+    partner: 'Romeo Lane Nagpur',
+    wide: true,
+    banner: true,
+    containTint: true,
+  },
+  {
+    src: essentiaBanquetSunboardImg,
+    alt: 'Landscape 3 by 2 ft deep navy printed sunboard for Essentia Nagpur reading How was the event with Scan and Win QR panel',
+    caption: '3 × 2 ft Banquet Feedback sunboard',
+    partner: 'Essentia Nagpur',
+    wide: true,
+    containTint: true,
+  },
+  {
+    src: radissonTckVinylImg,
+    alt: 'Square solid red 2.5 by 2.5 ft vinyl print featuring the white TCK The Creative Kitchen logo',
+    caption: '2.5 × 2.5 ft TCK vinyl graphic',
+    partner: 'Radisson Blu Nagpur',
+    square: true,
+    cover: true,
+  },
+  {
+    src: radissonEthylVinylImg,
+    alt: 'Square white 2.5 by 2.5 ft vinyl graphic printed with the crimson cursive Ethyl logo for Radisson Blu Nagpur',
+    caption: '2.5 × 2.5 ft Ethyl vinyl graphic',
+    partner: 'Radisson Blu Nagpur',
+    square: true,
+    containTint: true,
+  },
+  {
+    src: farziLicenceBoardImg,
+    alt: 'Dark blue rectangular printed signage board displaying FL-III licence details in Marathi, Hindi and English for M/s. Farzi Cafe',
+    caption: 'Trilingual FL-III licence board',
+    partner: 'Farzi Cafe (Mishash Hospitality)',
+    wide: true,
+    containTint: true,
+  },
+];
+
+const customBrandingCalloutByGroup: Record<string, { label: string; text: string }> = {
+  stationery: {
+    label: 'Custom branding & print runs',
+    text: 'Produced in your property colours and typography across menu cards, guest folders, letterheads, envelopes, registers and dining posters.',
+  },
+  'dry-amenities': {
+    label: 'Custom kit packaging',
+    text: 'Customised outer cartons and property-branded paper sleeves are available for dental kits, shaving kits, combs, care kits and shoe-shiners.',
+  },
+  'wet-amenities': {
+    label: 'Custom formulations & moulds',
+    text: 'Bottle silhouettes, soap shapes, gram weights and fragrances can be tailored to your hotel room standard.',
+  },
+  'tray-amenities': {
+    label: 'Coordinated room tray supply',
+    text: 'Printed sachets, coasters, glass covers and bottle tags can be paired with your in-room stationery design.',
+  },
+  'cups-packaging': {
+    label: 'Made-to-order packaging',
+    text: 'Custom die-cut rigid gift boxes, foil-accented lids, ribbon ties and printed ceramic mugs or paper cups built to your dimensions.',
+  },
+  biotique: {
+    label: 'Authorised hospitality catalogue',
+    text: 'Full range of Biotique Advanced Ayurveda bottles, wall-bracket dispensers, tubes, cartons, wrapped soaps and specialty guest items.',
+  },
+};
+
+const jumpItems = [
+  { id: 'stationery', num: '01', label: 'Stationery & print' },
+  { id: 'standees-signage', num: 'Print', label: 'Standees & signage' },
+  { id: 'dry-amenities', num: '02', label: 'Dry amenities' },
+  { id: 'wet-amenities', num: '03', label: 'Wet amenities' },
+  { id: 'tray-amenities', num: '04', label: 'Tray amenities' },
+  { id: 'cups-packaging', num: '05', label: 'Cups & packaging' },
+  { id: 'biotique', num: '06', label: 'Biotique range' },
+];
 ---
 <BaseLayout
   title="Products & Hotel Amenities — Annapurna Offset, Nagpur"
-  description="Stationery, dry amenities, wet amenities, tray amenities, printed cups and packaging, and the Biotique hospitality range supplied by Annapurna Offset."
+  description="Stationery, standees, sunboards, signage, dry amenities, wet amenities, tray amenities, printed cups and packaging, and the Biotique hospitality range supplied by Annapurna Offset."
   canonicalPath="/products"
 >
   <section class="page-hero">
     <div class="container">
-      <span class="eyebrow">Catalogue</span>
+      <span class="eyebrow">Hospitality &amp; print catalogue</span>
       <h1>Products &amp; amenities</h1>
       <p class="lede">
-        Every range below is supplied to hotels, restaurants and cafés in Nagpur and Vidarbha.
-        Choose a category to send an enquiry for samples, custom branding or bulk quantities.
+        Every range below is supplied to hotels, restaurants and cafés across Nagpur and Vidarbha.
+        Jump to any category to send an enquiry for samples, custom branding or bulk quantities.
       </p>
+      <div class="press-notice-strip">
+        <span class="press-notice-lead">
+          <Icon name="camera" size={16} />
+          <span>More press &amp; hospitality work arriving soon</span>
+        </span>
+        <span>New print samples, amenity packaging and press-floor equipment photography are added continuously.</span>
+      </div>
     </div>
   </section>
 
   <div class="products-jump-wrap">
     <div class="container">
       <nav class="products-jump-scroll" aria-label="Product categories">
-        {PRODUCT_GROUPS.map((group, idx) => (
-          <a href={`#${group.id}`} class={idx === 0 ? 'is-active' : undefined} data-jump-link={group.id}>
-            {group.title}
+        {jumpItems.map((item, idx) => (
+          <a href={`#${item.id}`} class={idx === 0 ? 'is-active' : undefined} data-jump-link={item.id}>
+            <span class="jump-num">{item.num}</span>
+            <span>{item.label}</span>
           </a>
         ))}
       </nav>
     </div>
   </div>
 
-  {PRODUCT_GROUPS.map((group) => {
-    const photos = galleryByGroup[group.id] || [];
-    const totalCount =
-      (group.items?.length || 0) +
-      (group.sections?.reduce((acc, s) => acc + s.items.length, 0) || 0);
-    return (
-      <section class="product-section" id={group.id} aria-labelledby={`${group.id}-heading`} data-product-section>
-        <div class={`container ${photos.length ? 'product-layout' : ''}`}>
-          <div class="product-info">
-            <div class="product-heading-row">
-              <h2 id={`${group.id}-heading`}>{group.title}</h2>
-              {totalCount > 0 && (
-                <span class="item-count-pill">{totalCount} listed items</span>
-              )}
-            </div>
-            <p class="lede">{group.summary}</p>
+  <div class="products-catalog">
+    {PRODUCT_GROUPS.map((group, groupIndex) => {
+      const photos = galleryByGroup[group.id] || [];
+      const numCode = String(groupIndex + 1).padStart(2, '0');
+      const totalCount =
+        (group.items?.length || 0) +
+        (group.sections?.reduce((acc, s) => acc + s.items.length, 0) || 0);
+      const callout = customBrandingCalloutByGroup[group.id];
+      const sectionWaUrl = buildWhatsappUrl(
+        `Hello Annapurna Offset, I would like to enquire about ${group.title}.`
+      );
 
-            {group.items && (
-              <ul class="spec-list">
-                {group.items.map((item) => (
-                  <li>{item}</li>
-                ))}
-              </ul>
-            )}
+      return (
+        <>
+          <section
+            class="product-section"
+            id={group.id}
+            aria-labelledby={`${group.id}-heading`}
+            data-product-section
+          >
+            <div class={`container ${photos.length ? 'product-layout' : ''}`}>
+              <div class="product-info">
+                <div class="product-num-row">
+                  <span class="product-num-tag">Catalogue {numCode}</span>
+                  {totalCount > 0 && (
+                    <span class="item-count-pill">{totalCount} listed items</span>
+                  )}
+                </div>
 
-            {group.sections &&
-              group.sections.map((sub) => (
-                <div>
-                  <h3 class="spec-subhead">{sub.heading}</h3>
+                <div class="product-heading-row">
+                  <h2 id={`${group.id}-heading`}>{group.title}</h2>
+                </div>
+                <p class="lede">{group.summary}</p>
+
+                {group.items && (
                   <ul class="spec-list">
-                    {sub.items.map((item) => (
+                    {group.items.map((item) => (
                       <li>{item}</li>
                     ))}
                   </ul>
+                )}
+
+                {group.sections &&
+                  group.sections.map((sub) => (
+                    <div class="product-subsection-block">
+                      <h3 class="spec-subhead">{sub.heading}</h3>
+                      <ul class="spec-list">
+                        {sub.items.map((item) => (
+                          <li>{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+
+                {group.note && <p class="product-note">{group.note}</p>}
+
+                {callout && (
+                  <div class="branding-callout">
+                    <span class="branding-callout-label">{callout.label}</span>
+                    <p>{callout.text}</p>
+                  </div>
+                )}
+
+                <div class="product-actions">
+                  <a
+                    class="btn btn-primary btn-sm"
+                    href={`/enquiry?category=${encodeURIComponent(group.enquiryCategory)}`}
+                  >
+                    <span>Enquire about {group.title.toLowerCase()}</span>
+                    <Icon name="arrow-right" size={16} />
+                  </a>
+                  <a
+                    class="btn btn-whatsapp btn-sm"
+                    href={sectionWaUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Icon name="whatsapp" size={16} />
+                    <span>WhatsApp us</span>
+                  </a>
                 </div>
-              ))}
+              </div>
 
-            {group.note && <p class="product-note">{group.note}</p>}
-
-            <div style="padding-top:0.5rem;">
-              <a
-                class="btn btn-primary btn-sm"
-                href={`/enquiry?category=${encodeURIComponent(group.enquiryCategory)}`}
-              >
-                <span>Enquire about {group.title.toLowerCase()}</span>
-                <Icon name="arrow-right" size={16} />
-              </a>
+              {photos.length > 0 && (
+                <div class="product-gallery product-gallery--sticky">
+                  {photos.map((photo) => (
+                    <figure
+                      class={[
+                        photo.wide ? 'wide' : '',
+                        photo.cover ? 'cover' : '',
+                        photo.tall ? 'tall' : '',
+                        photo.square ? 'square' : '',
+                        photo.banner ? 'banner' : '',
+                        photo.containTint ? 'contain-tint' : '',
+                      ]
+                        .filter(Boolean)
+                        .join(' ')}
+                    >
+                      <Image
+                        src={photo.src}
+                        alt={photo.alt}
+                        widths={[360, 640]}
+                        sizes="(max-width: 859px) 48vw, 24vw"
+                        loading="lazy"
+                        format="webp"
+                      />
+                      <figcaption>
+                        {photo.partner && <span class="product-fig-partner">{photo.partner}</span>}
+                        <span>{photo.caption}</span>
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+              )}
             </div>
-          </div>
+          </section>
 
-          {photos.length > 0 && (
-            <div class="product-gallery">
-              {photos.map((photo) => (
-                <figure class={`${photo.wide ? 'wide' : ''} ${photo.cover ? 'cover' : ''}`}>
-                  <Image
-                    src={photo.src}
-                    alt={photo.alt}
-                    widths={[360, 640]}
-                    sizes="(max-width: 859px) 48vw, 24vw"
-                    loading="lazy"
-                    format="webp"
-                  />
-                  <figcaption>{photo.caption}</figcaption>
-                </figure>
-              ))}
-            </div>
+          {group.id === 'stationery' && (
+            <section
+              class="product-section"
+              id="standees-signage"
+              aria-labelledby="standees-signage-heading"
+              data-product-section
+            >
+              <div class="container product-layout">
+                <div class="product-info">
+                  <div class="product-num-row">
+                    <span class="product-num-tag">Print Format Showcase</span>
+                    <span class="item-count-pill">Recent hospitality runs</span>
+                  </div>
+
+                  <div class="product-heading-row">
+                    <h2 id="standees-signage-heading">Standees, sunboards, vinyls &amp; signage</h2>
+                  </div>
+                  <p class="lede">
+                    Large-format and event print produced for hotel lobbies, restaurants, banquet
+                    halls and licensed hospitality venues across Nagpur.
+                  </p>
+
+                  <div class="showcase-formats-grid">
+                    <div class="showcase-format-card">
+                      <strong>3 &times; 2 ft Standees</strong>
+                      <span>Promotional menu &amp; food festival standees</span>
+                    </div>
+                    <div class="showcase-format-card">
+                      <strong>3 &times; 2 ft Sunboards</strong>
+                      <span>Banquet QR feedback &amp; event display boards</span>
+                    </div>
+                    <div class="showcase-format-card">
+                      <strong>2.5 &times; 2.5 ft Vinyl Prints</strong>
+                      <span>Outlet branding &amp; wall/surface vinyl graphics</span>
+                    </div>
+                    <div class="showcase-format-card">
+                      <strong>Banners &amp; Licence Boards</strong>
+                      <span>Wide venue banners &amp; trilingual FL-III signage</span>
+                    </div>
+                  </div>
+
+                  <div class="branding-callout">
+                    <span class="branding-callout-label">Custom sizes &amp; print-ready production</span>
+                    <p>
+                      Share dimensions, substrate preference (sunboard, standee, vinyl or banner)
+                      and property branding details for an accurate quote.
+                    </p>
+                  </div>
+
+                  <div class="product-actions">
+                    <a
+                      class="btn btn-primary btn-sm"
+                      href={`/enquiry?category=${encodeURIComponent('Standees, sunboards & event print')}`}
+                    >
+                      <span>Enquire about standees &amp; signage</span>
+                      <Icon name="arrow-right" size={16} />
+                    </a>
+                    <a
+                      class="btn btn-whatsapp btn-sm"
+                      href={buildWhatsappUrl(
+                        'Hello Annapurna Offset, I would like to enquire about standees, sunboards & event print.'
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <Icon name="whatsapp" size={16} />
+                      <span>WhatsApp us</span>
+                    </a>
+                    <a class="btn btn-outline btn-sm" href="/work?category=signage">
+                      <span>Browse signage gallery</span>
+                    </a>
+                  </div>
+                </div>
+
+                <div class="product-gallery product-gallery--sticky">
+                  {signageShowcaseGallery.map((photo) => (
+                    <figure
+                      class={[
+                        photo.wide ? 'wide' : '',
+                        photo.cover ? 'cover' : '',
+                        photo.tall ? 'tall' : '',
+                        photo.square ? 'square' : '',
+                        photo.banner ? 'banner' : '',
+                        photo.containTint ? 'contain-tint' : '',
+                      ]
+                        .filter(Boolean)
+                        .join(' ')}
+                    >
+                      <Image
+                        src={photo.src}
+                        alt={photo.alt}
+                        widths={[360, 640]}
+                        sizes="(max-width: 859px) 48vw, 24vw"
+                        loading="lazy"
+                        format="webp"
+                      />
+                      <figcaption>
+                        {photo.partner && <span class="product-fig-partner">{photo.partner}</span>}
+                        <span>{photo.caption}</span>
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </div>
+            </section>
           )}
-        </div>
-      </section>
-    );
-  })}
+        </>
+      );
+    })}
+  </div>
 
-  <section class="cta-band">
+  <section class="cta-band" data-reveal>
     <div class="container cta-band-inner">
       <div>
         <h2>Need more than one category?</h2>
@@ -230,17 +564,26 @@ const galleryByGroup: Record<string, { src: ImageMetadata; alt: string; caption:
   <script>
     const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-jump-link]'));
     const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-product-section]'));
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (links.length && sections.length && 'IntersectionObserver' in window) {
       const setActive = (id: string) => {
         links.forEach((a) => {
           const active = a.dataset.jumpLink === id;
           a.classList.toggle('is-active', active);
-          if (active) a.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+          if (active) {
+            a.scrollIntoView({
+              behavior: reducedMotion ? 'auto' : 'smooth',
+              block: 'nearest',
+              inline: 'nearest',
+            });
+          }
         });
       };
       const io = new IntersectionObserver(
         (entries) => {
-          const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+          const visible = entries
+            .filter((e) => e.isIntersecting)
+            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
           if (visible[0]?.target.id) setActive(visible[0].target.id);
         },
         { rootMargin: '-25% 0px -60% 0px', threshold: 0 }

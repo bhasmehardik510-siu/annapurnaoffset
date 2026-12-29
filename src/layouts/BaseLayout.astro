@@ -76,9 +76,14 @@ const structuredData = {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
       rel="stylesheet"
     />
+    <script is:inline>
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+        document.documentElement.classList.add('ao-motion');
+      }
+    </script>
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
   <body>
@@ -90,7 +95,10 @@ const structuredData = {
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="/">
-          <span class="brand-mark" aria-hidden="true">A</span>
+          <span class="brand-mark" aria-hidden="true">
+            <span>A</span>
+            <i class="brand-mark-tick"></i>
+          </span>
           <span>
             Annapurna Offset
             <span class="brand-sub">Nagpur &middot; Print &amp; Hospitality</span>
@@ -119,6 +127,15 @@ const structuredData = {
               </li>
             ))}
           </ul>
+          <span class="header-ink-proof" aria-hidden="true" title="Brochure ink proof">
+            <Icon name="registration" size={14} />
+            <span class="ink-swatches">
+              <i class="sw-orange"></i>
+              <i class="sw-red"></i>
+              <i class="sw-gold"></i>
+              <i class="sw-brown"></i>
+            </span>
+          </span>
           <a
             class="btn btn-primary btn-sm nav-cta"
             href="/enquiry"
@@ -133,6 +150,23 @@ const structuredData = {
     <main id="main">
       <slot />
     </main>
+
+    <div class="press-proof-divider" aria-hidden="true">
+      <div class="container press-proof-inner">
+        <div class="press-proof-left">
+          <Icon name="registration" size={15} />
+          <span class="press-proof-label">PRESS PROOF &middot; BROCHURE PALETTE</span>
+        </div>
+        <div class="press-proof-bars">
+          <span class="ink-chip sw-orange"></span>
+          <span class="ink-chip sw-red"></span>
+          <span class="ink-chip sw-gold"></span>
+          <span class="ink-chip sw-brown"></span>
+          <span class="ink-chip sw-ink"></span>
+        </div>
+        <span class="press-proof-colophon">OFFSET &middot; SIGNAGE &middot; PACKAGING &middot; HOSPITALITY</span>
+      </div>
+    </div>
 
     <footer class="site-footer">
       <div class="container">
@@ -167,6 +201,10 @@ const structuredData = {
         </div>
         <div class="footer-bottom">
           <p>&copy; {new Date().getFullYear()} Annapurna Offset, Nagpur.</p>
+          <p class="footer-colophon">
+            <Icon name="registration" size={14} />
+            <span>Narendra Nagar, Nagpur 440015 &middot; Mon&ndash;Sat 11 am&ndash;7 pm</span>
+          </p>
         </div>
       </div>
     </footer>
@@ -211,7 +249,73 @@ const structuredData = {
       nav?.querySelectorAll('a').forEach((a) => {
         a.addEventListener('click', () => setOpen(false));
       });
+
+      // Press-sheet scroll & entrance reveal system
+      const revealEls = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+      const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      const revealAll = () => {
+        document.documentElement.classList.remove('ao-motion');
+        revealEls.forEach((el) => el.classList.add('is-revealed'));
+      };
+
+      const checkInView = () => {
+        const vh = window.innerHeight || 800;
+        revealEls.forEach((el) => {
+          if (el.classList.contains('is-revealed')) return;
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= vh + 80) {
+            el.classList.add('is-revealed');
+          }
+        });
+      };
+
+      if (revealEls.length) {
+        if (motionQuery.matches || !('IntersectionObserver' in window)) {
+          revealAll();
+        } else {
+          checkInView();
+          const io = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-revealed');
+                  io.unobserve(entry.target);
+                }
+              });
+            },
+            { rootMargin: '140px 0px 80px 0px', threshold: 0 }
+          );
+
+          revealEls.forEach((el) => {
+            if (!el.classList.contains('is-revealed')) {
+              io.observe(el);
+            }
+          });
+
+          let rafPending = false;
+          const onScrollOrHash = () => {
+            if (rafPending) return;
+            rafPending = true;
+            requestAnimationFrame(() => {
+              rafPending = false;
+              checkInView();
+            });
+          };
+
+          window.addEventListener('scroll', onScrollOrHash, { passive: true });
+          window.addEventListener('hashchange', onScrollOrHash);
+          window.addEventListener('resize', onScrollOrHash, { passive: true });
+          motionQuery.addEventListener('change', (ev) => {
+            if (ev.matches) {
+              io.disconnect();
+              revealAll();
+            }
+          });
+        }
+      }
+
+      (window as unknown as Record<string, unknown>).__aoRefreshReveals = checkInView;
     </script>
   </body>
 </html>
-

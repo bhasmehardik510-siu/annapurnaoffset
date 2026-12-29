@@ -1,0 +1,833 @@
+/* Annapurna Offset — Offset Press Delivery Mechanism & Job-Ticket Sheet
+   Flat print-craft aesthetic using brochure palette:
+   charcoal #261E19 | deep red #A61B12 | orange #F07D00 | brass gold #D4B26A | warm stock #FAF6F0
+*/
+
+.enquiry-hero {
+  padding-block: clamp(1.35rem, 3.5vw, 2.5rem);
+}
+
+.enquiry-section {
+  padding-top: clamp(1.75rem, 4vw, 3rem);
+}
+
+/* Prevent CSS Grid blowout on narrow 360px screens */
+.enquiry-layout > * {
+  min-width: 0;
+}
+
+/* ==========================================================================
+   1. Press Assembly (Housing + Delivery Chute + Emerging Sheet)
+   ========================================================================== */
+
+.press-assembly {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Top Offset Press Housing */
+.press-housing {
+  position: relative;
+  z-index: 2;
+  background: var(--ink);
+  color: #faf6f0;
+  border: 2px solid var(--ink);
+  border-top: 4px solid var(--brand-orange);
+  padding: 0.75rem 0.75rem 0;
+}
+
+@media (min-width: 600px) {
+  .press-housing {
+    padding: 0.9rem 1rem 0;
+  }
+}
+
+/* Press Crown: Brand Plate + 4 Ink Fountain Wells */
+.press-crown {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid #44372f;
+}
+
+.press-plate-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brand-gold);
+}
+
+.press-reg-mark {
+  position: relative;
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--brand-gold);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.press-reg-mark::before,
+.press-reg-mark::after {
+  content: '';
+  position: absolute;
+  background: var(--brand-gold);
+}
+
+.press-reg-mark::before {
+  left: 50%;
+  top: -3px;
+  bottom: -3px;
+  width: 1.5px;
+  transform: translateX(-50%);
+}
+
+.press-reg-mark::after {
+  top: 50%;
+  left: -3px;
+  right: -3px;
+  height: 1.5px;
+  transform: translateY(-50%);
+}
+
+/* Ink Fountain Color Wells */
+.press-ink-fountain {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 5px;
+  background: #17120f;
+  border: 1px solid #4a3c33;
+}
+
+.ink-well {
+  display: block;
+  width: 14px;
+  height: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.ink-well--orange {
+  background: var(--brand-orange);
+}
+
+.ink-well--red {
+  background: var(--brand-red);
+}
+
+.ink-well--gold {
+  background: var(--brand-gold);
+}
+
+.ink-well--ink {
+  background: #3a3029;
+}
+
+/* Press-Bed Status Readout Bar */
+.press-readout-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.75rem;
+  margin-top: 0.65rem;
+  padding: 0.48rem 0.7rem;
+  background: #17120f;
+  border: 1px solid #4a3c33;
+  border-left: 3px solid var(--brand-gold);
+}
+
+.press-readout {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.press-led {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--brand-orange);
+  flex-shrink: 0;
+}
+
+.press-readout-text {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #faf6f0;
+  overflow-wrap: anywhere;
+}
+
+.press-bed-tag {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brand-gold);
+  white-space: nowrap;
+}
+
+/* Status state modifiers on #press-assembly */
+.press-assembly[data-press-state='printing'] .press-readout-bar {
+  border-left-color: var(--brand-orange);
+}
+
+.press-assembly[data-press-state='printing'] .press-led {
+  background: var(--brand-orange);
+  animation: pressLedPulse 650ms ease-in-out infinite;
+}
+
+.press-assembly[data-press-state='dispatched'] .press-readout-bar {
+  border-left-color: #34d37a;
+}
+
+.press-assembly[data-press-state='dispatched'] .press-led {
+  background: #34d37a;
+}
+
+.press-assembly[data-press-state='halted'] .press-readout-bar {
+  border-left-color: #ff6b60;
+}
+
+.press-assembly[data-press-state='halted'] .press-led {
+  background: #ff6b60;
+}
+
+/* Architectural Vector Press Stage & Slot Mouth */
+.press-svg-stage {
+  margin-top: 0.65rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.press-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.press-slot-mouth {
+  display: grid;
+  grid-template-columns: 16px 1fr 16px;
+  align-items: stretch;
+  height: 11px;
+  background: #120e0b;
+  border-top: 2px solid var(--brand-gold);
+}
+
+@media (min-width: 600px) {
+  .press-slot-mouth {
+    grid-template-columns: 28px 1fr 28px;
+  }
+}
+
+.slot-guide {
+  background: var(--ink);
+  border-top: 2px solid var(--brand-red);
+}
+
+.slot-opening {
+  background: #120e0b;
+  border-inline: 2px solid var(--brand-orange);
+}
+
+/* Roller Gear Rotations */
+.press-gear-spin {
+  animation: gearFeedSpin 950ms cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+.press-gear-spin--reverse {
+  animation: gearFeedSpinReverse 950ms cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+.press-cylinder-ticks {
+  opacity: 0.85;
+}
+
+.press-assembly.is-refeeding .press-gear-spin {
+  animation: gearFeedSpin 850ms cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+.press-assembly.is-refeeding .press-gear-spin--reverse {
+  animation: gearFeedSpinReverse 850ms cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+.press-assembly[data-press-state='printing'] .press-gear-spin {
+  animation: gearContinuousSpin 850ms linear infinite;
+}
+
+.press-assembly[data-press-state='printing'] .press-gear-spin--reverse {
+  animation: gearContinuousSpinReverse 850ms linear infinite;
+}
+
+.press-assembly[data-press-state='printing'] .press-cylinder-ticks {
+  animation: cylinderFeedGlide 480ms linear infinite;
+}
+
+@keyframes gearFeedSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(240deg);
+  }
+}
+
+@keyframes gearFeedSpinReverse {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-240deg);
+  }
+}
+
+@keyframes gearContinuousSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gearContinuousSpinReverse {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes cylinderFeedGlide {
+  from {
+    transform: translateY(-4px);
+  }
+  to {
+    transform: translateY(4px);
+  }
+}
+
+@keyframes pressLedPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* ==========================================================================
+   2. Clipped Delivery Chute & Emerging Job-Ticket Sheet
+   ========================================================================== */
+
+.press-delivery-chute {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  padding: 0 6px 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (min-width: 600px) {
+  .press-delivery-chute {
+    padding: 0 18px 10px;
+  }
+}
+
+.press-assembly .enquiry-form.enquiry-sheet {
+  position: relative;
+  background: var(--bg);
+  border: 1px solid var(--rule-strong);
+  border-top: 0;
+  padding: 0 clamp(1.05rem, 3.2vw, 2rem) clamp(1.25rem, 3.5vw, 2rem);
+  gap: 1.25rem;
+  animation: sheetFeedOut 950ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.press-assembly.is-refeeding .enquiry-form.enquiry-sheet {
+  animation: sheetFeedOut 850ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes sheetFeedOut {
+  0% {
+    transform: translateY(-56px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* Subtle flat paper crease directly under the press slot */
+.sheet-slot-edge {
+  margin-inline: calc(clamp(1.05rem, 3.2vw, 2rem) * -1);
+  height: 10px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  border-bottom: 4px solid #ebe2d5;
+}
+
+.sheet-slot-edge span:nth-child(1) {
+  background: var(--brand-orange);
+}
+.sheet-slot-edge span:nth-child(2) {
+  background: var(--brand-red);
+}
+.sheet-slot-edge span:nth-child(3) {
+  background: var(--brand-gold);
+}
+.sheet-slot-edge span:nth-child(4) {
+  background: var(--ink);
+}
+
+/* Corner registration trim ticks on the sheet */
+.sheet-trim-ticks {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 0.45rem;
+  pointer-events: none;
+}
+
+.trim-tick {
+  width: 12px;
+  height: 12px;
+  border-color: var(--brand-brown);
+  border-style: solid;
+  border-width: 0;
+}
+
+.trim-tick--tl {
+  border-top-width: 1.5px;
+  border-left-width: 1.5px;
+}
+
+.trim-tick--tr {
+  border-top-width: 1.5px;
+  border-right-width: 1.5px;
+}
+
+/* Job Ticket Header */
+.ticket-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.ticket-code {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brand-brown-text);
+  margin-bottom: 0.2rem;
+}
+
+.ticket-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.28rem, 2.8vw, 1.65rem);
+  font-weight: 600;
+  line-height: 1.18;
+  color: var(--ink);
+}
+
+.ticket-state-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.26rem 0.65rem;
+  border-radius: var(--radius);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--bg-tint);
+  color: var(--ink);
+  border: 1px solid var(--rule-strong);
+  white-space: nowrap;
+}
+
+.press-assembly[data-press-state='printing'] .ticket-state-pill {
+  background: var(--brand-orange);
+  color: var(--ink);
+  border-color: var(--brand-orange);
+}
+
+.press-assembly[data-press-state='dispatched'] .ticket-state-pill {
+  background: var(--wa-green);
+  color: #fff;
+  border-color: var(--wa-green);
+}
+
+.press-assembly[data-press-state='halted'] .ticket-state-pill {
+  background: #fdf4f3;
+  color: var(--brand-red);
+  border-color: var(--brand-red);
+}
+
+/* Live Job Ticket Spec Strip */
+.ticket-spec-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem 0.85rem;
+  padding: 0.75rem 0.85rem;
+  background: var(--bg-warm);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--brand-orange);
+  min-width: 0;
+}
+
+@media (min-width: 600px) {
+  .ticket-spec-strip {
+    grid-template-columns: 1.15fr 1.3fr 0.75fr;
+    gap: 0.75rem 1rem;
+  }
+}
+
+.spec-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.spec-cell--client {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 600px) {
+  .spec-cell--client {
+    grid-column: auto;
+  }
+}
+
+.spec-lbl {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brand-brown-text);
+}
+
+.spec-val {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.spec-val.is-placeholder {
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+/* Numbered Sheet Sections */
+.sheet-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-top: 0.25rem;
+  min-width: 0;
+}
+
+.enquiry-sheet .field-grid > *,
+.enquiry-sheet .field {
+  min-width: 0;
+}
+
+.sheet-section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.sheet-sec-num {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--brand-red);
+  font-variant-numeric: tabular-nums;
+}
+
+.sheet-sec-title {
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* Clean Quick-Pick Category Pills (wrap cleanly across all widths) */
+.quick-cat-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.quick-cat-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.quick-cat-scroll {
+  display: flex;
+  flex-wrap: wrap;
+  overflow-x: visible;
+  gap: 0.45rem;
+  padding-block: 2px;
+  max-width: 100%;
+}
+
+.quick-cat-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0.38rem 0.72rem;
+  background: var(--bg-warm);
+  border: 1.5px solid var(--rule-strong);
+  border-radius: var(--radius);
+  font-size: 0.83rem;
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.quick-cat-btn:hover {
+  border-color: var(--brand-red);
+  color: var(--brand-red);
+}
+
+.quick-cat-btn[aria-pressed='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+/* Perforated Bottom Action Strip */
+.sheet-actions {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-top: 0.25rem;
+  padding-top: 1.2rem;
+  border-top: 2px dashed var(--rule-strong);
+}
+
+.sheet-dispatch-note {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   3. Companion Press Desk Direct Card (<aside>)
+   ========================================================================== */
+
+.enquiry-layout .aside-card.press-desk-card {
+  background: var(--bg-warm);
+  border: 1px solid var(--rule-strong);
+  border-top: 0;
+  padding: 0;
+  gap: 0;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.desk-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.65rem 1.15rem;
+  background: var(--ink);
+  color: var(--brand-gold);
+  border-top: 4px solid var(--brand-red);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.desk-card-body {
+  padding: 1.25rem 1.15rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.desk-card-body h2 {
+  font-size: clamp(1.35rem, 2.5vw, 1.65rem);
+}
+
+.desk-card-lede {
+  font-size: 0.96rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.desk-contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.desk-contact-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding-block: 0.6rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.desk-contact-row svg {
+  color: var(--brand-red);
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+}
+
+.desk-contact-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.desk-contact-lbl {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-brown-text);
+}
+
+.desk-contact-val {
+  font-weight: 700;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+a.desk-contact-val {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block: -0.35rem;
+  color: var(--brand-red);
+}
+
+.desk-map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 44px;
+  margin-top: -0.15rem;
+  margin-bottom: -0.35rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--brand-red);
+}
+
+.desk-process-box {
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--brand-gold);
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.desk-process-box h3 {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.desk-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.desk-steps li {
+  display: grid;
+  grid-template-columns: 1.75rem 1fr;
+  gap: 0.4rem;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
+.desk-step-num {
+  font-weight: 700;
+  color: var(--brand-brown-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.desk-browse-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+
+/* ==========================================================================
+   4. Reduced Motion Guard (disables continuous & slide animations cleanly)
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .press-assembly .enquiry-form.enquiry-sheet,
+  .press-assembly.is-refeeding .enquiry-form.enquiry-sheet,
+  .press-gear-spin,
+  .press-gear-spin--reverse,
+  .press-assembly.is-refeeding .press-gear-spin,
+  .press-assembly.is-refeeding .press-gear-spin--reverse,
+  .press-assembly[data-press-state='printing'] .press-gear-spin,
+  .press-assembly[data-press-state='printing'] .press-gear-spin--reverse,
+  .press-assembly[data-press-state='printing'] .press-cylinder-ticks,
+  .press-assembly[data-press-state='printing'] .press-led {
+    animation: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

@@ -1,247 +1,597 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
+import '../styles/enquiry-press.css';
 import { SITE, ENQUIRY_CATEGORIES, buildWhatsappUrl } from '../data/site';
 
 const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY || '';
 const waUrl = buildWhatsappUrl();
+
+const quickPresets = [
+  { label: 'Menus & table print', value: 'Menus & table print' },
+  { label: 'Standees & event print', value: 'Standees, sunboards & event print' },
+  { label: 'Stationery & cards', value: 'Stationery & printed cards' },
+  { label: 'Cups & packaging', value: 'Printed cups & packaging' },
+  { label: 'Dry amenities', value: 'Dry amenities' },
+  { label: 'Biotique range', value: 'Biotique hospitality range' },
+].filter((preset) => (ENQUIRY_CATEGORIES as readonly string[]).includes(preset.value));
 ---
 <BaseLayout
   title="Send an Enquiry — Annapurna Offset, Nagpur"
   description="Request quotes or product samples for hotel amenities, printing, menus, signage and packaging in Nagpur and Vidarbha."
   canonicalPath="/enquiry"
 >
-  <section class="page-hero">
+  <section class="page-hero enquiry-hero">
     <div class="container">
-      <span class="eyebrow">Enquiry</span>
+      <span class="eyebrow">Enquiry Press Desk</span>
       <h1>Send us your requirement</h1>
       <p class="lede">
-        Share your property name, phone number and what you need. Your enquiry goes straight to
-        <strong>{SITE.email}</strong>, and you can also follow up on WhatsApp with the same details.
+        Fill out the job ticket below with your property name, phone number and print or supply
+        details. It goes directly to <strong>{SITE.email}</strong>, or you can send the same draft
+        on WhatsApp in one tap.
       </p>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section enquiry-section">
     <div class="container enquiry-layout">
-      <form
-        class="enquiry-form"
-        id="enquiry-form"
-        novalidate
-        data-web3forms-key={web3formsKey}
-        data-wa-number={SITE.whatsappNumber}
-      >
-        <div
-          class="status-box status-error"
-          id="error-summary"
-          role="alert"
-          tabindex="-1"
-          hidden
-        >
-          <div class="status-head">
-            <Icon name="alert-circle" size={20} />
-            <h2 id="error-summary-title">Please fix the following before sending:</h2>
+      <div class="press-assembly" id="press-assembly" data-press-state="ready">
+        <div class="press-housing">
+          <div class="press-crown">
+            <div class="press-plate-brand">
+              <span class="press-reg-mark" aria-hidden="true"></span>
+              <span>Annapurna Offset Press</span>
+            </div>
+            <div class="press-ink-fountain" aria-hidden="true">
+              <span class="ink-well ink-well--orange"></span>
+              <span class="ink-well ink-well--red"></span>
+              <span class="ink-well ink-well--gold"></span>
+              <span class="ink-well ink-well--ink"></span>
+            </div>
           </div>
-          <ul id="error-summary-list"></ul>
-        </div>
 
-        <div
-          class="status-box status-success"
-          id="form-success"
-          role="status"
-          tabindex="-1"
-          hidden
-        >
-          <div class="status-head">
-            <Icon name="check-circle" size={22} />
-            <h2>Enquiry sent</h2>
+          <div class="press-readout-bar">
+            <div class="press-readout" role="status" aria-live="polite" id="press-status-readout">
+              <span class="press-led" aria-hidden="true"></span>
+              <span class="press-readout-text" id="press-status-text">
+                NAGPUR PRESS &middot; READY FOR JOB TICKET
+              </span>
+            </div>
+            <span class="press-bed-tag" aria-hidden="true">
+              EST. {SITE.yearsInBusiness} YRS &middot; NAGPUR
+            </span>
           </div>
-          <p>
-            Thank you. Your enquiry has been delivered to <strong>{SITE.email}</strong>. We reply
-            during working hours ({SITE.hours}).
-          </p>
-          <div class="btn-row" style="margin-top:0.35rem;">
-            <a
-              class="btn btn-whatsapp"
-              id="success-wa-link"
-              href={waUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+
+          <div class="press-svg-stage" aria-hidden="true">
+            <svg
+              class="press-svg"
+              viewBox="0 0 720 104"
+              xmlns="http://www.w3.org/2000/svg"
+              focusable="false"
             >
-              <Icon name="whatsapp" size={18} />
-              <span>Send same details on WhatsApp</span>
-            </a>
-            <button type="button" class="btn btn-outline" id="send-another-btn">
-              Send another enquiry
-            </button>
+              <defs>
+                <clipPath id="press-roller-clip">
+                  <rect x="104" y="44" width="512" height="24" />
+                </clipPath>
+              </defs>
+
+              <!-- Chassis cavity -->
+              <rect x="0" y="0" width="720" height="104" fill="#17120F" />
+
+              <!-- Left & Right structural side plates -->
+              <rect x="0" y="0" width="28" height="104" fill="#261E19" />
+              <line x1="28" y1="0" x2="28" y2="104" stroke="#D4B26A" stroke-width="2" />
+              <circle cx="14" cy="16" r="4" fill="#D4B26A" />
+              <circle cx="14" cy="88" r="4" fill="#D4B26A" />
+
+              <rect x="692" y="0" width="28" height="104" fill="#261E19" />
+              <line x1="692" y1="0" x2="692" y2="104" stroke="#D4B26A" stroke-width="2" />
+              <circle cx="706" cy="16" r="4" fill="#D4B26A" />
+              <circle cx="706" cy="88" r="4" fill="#D4B26A" />
+
+              <!-- Upper red press cowl -->
+              <rect x="28" y="0" width="664" height="20" fill="#A61B12" />
+              <polygon points="136,20 584,20 568,38 152,38" fill="#85140C" />
+              <line x1="28" y1="20" x2="692" y2="20" stroke="#D4B26A" stroke-width="2" />
+              <!-- Cowl center registration reticle -->
+              <circle cx="360" cy="10" r="5" fill="none" stroke="#D4B26A" stroke-width="1.5" />
+              <line x1="352" y1="10" x2="368" y2="10" stroke="#D4B26A" stroke-width="1.5" />
+              <line x1="360" y1="2" x2="360" y2="18" stroke="#D4B26A" stroke-width="1.5" />
+
+              <!-- Drive shafts -->
+              <rect x="86" y="51" width="18" height="10" fill="#D4B26A" />
+              <rect x="616" y="51" width="18" height="10" fill="#D4B26A" />
+
+              <!-- Main horizontal orange transfer cylinder -->
+              <rect x="104" y="44" width="512" height="24" fill="#F07D00" />
+              <rect x="104" y="47" width="512" height="4" fill="#FAF6F0" opacity="0.32" />
+              <g clip-path="url(#press-roller-clip)">
+                <g class="press-cylinder-ticks">
+                  <line x1="104" y1="53" x2="616" y2="53" stroke="#261E19" stroke-width="1.5" stroke-dasharray="10 14" />
+                  <line x1="116" y1="61" x2="616" y2="61" stroke="#85140C" stroke-width="1.5" stroke-dasharray="10 14" />
+                </g>
+              </g>
+              <line x1="104" y1="44" x2="616" y2="44" stroke="#261E19" stroke-width="2" />
+              <line x1="104" y1="68" x2="616" y2="68" stroke="#261E19" stroke-width="2" />
+
+              <!-- Roller gripper collars -->
+              <rect x="176" y="42" width="8" height="28" fill="#261E19" stroke="#D4B26A" stroke-width="1.5" />
+              <rect x="268" y="42" width="8" height="28" fill="#261E19" stroke="#D4B26A" stroke-width="1.5" />
+              <rect x="356" y="42" width="8" height="28" fill="#261E19" stroke="#D4B26A" stroke-width="1.5" />
+              <rect x="444" y="42" width="8" height="28" fill="#261E19" stroke="#D4B26A" stroke-width="1.5" />
+              <rect x="536" y="42" width="8" height="28" fill="#261E19" stroke="#D4B26A" stroke-width="1.5" />
+
+              <!-- Left main drive gear wheel -->
+              <g transform="translate(64, 56)">
+                <g class="press-gear-spin">
+                  <circle cx="0" cy="0" r="23" fill="#261E19" stroke="#D4B26A" stroke-width="2.5" />
+                  <circle cx="0" cy="0" r="16" fill="#F07D00" />
+                  <rect x="-2.5" y="-17" width="5" height="34" fill="#261E19" />
+                  <rect x="-2.5" y="-17" width="5" height="34" fill="#261E19" transform="rotate(60)" />
+                  <rect x="-2.5" y="-17" width="5" height="34" fill="#261E19" transform="rotate(120)" />
+                  <circle cx="0" cy="0" r="6" fill="#A61B12" stroke="#FAF6F0" stroke-width="1.5" />
+                </g>
+              </g>
+
+              <!-- Right main drive gear wheel -->
+              <g transform="translate(656, 56)">
+                <g class="press-gear-spin">
+                  <circle cx="0" cy="0" r="23" fill="#261E19" stroke="#D4B26A" stroke-width="2.5" />
+                  <circle cx="0" cy="0" r="16" fill="#F07D00" />
+                  <rect x="-2.5" y="-17" width="5" height="34" fill="#261E19" />
+                  <rect x="-2.5" y="-17" width="5" height="34" fill="#261E19" transform="rotate(60)" />
+                  <rect x="-2.5" y="-17" width="5" height="34" fill="#261E19" transform="rotate(120)" />
+                  <circle cx="0" cy="0" r="6" fill="#A61B12" stroke="#FAF6F0" stroke-width="1.5" />
+                </g>
+              </g>
+
+              <!-- Left & Right upper nip rollers -->
+              <g transform="translate(116, 30)">
+                <g class="press-gear-spin--reverse">
+                  <circle cx="0" cy="0" r="11" fill="#261E19" stroke="#D4B26A" stroke-width="2" />
+                  <circle cx="0" cy="0" r="7" fill="#A61B12" />
+                  <line x1="-7" y1="0" x2="7" y2="0" stroke="#FAF6F0" stroke-width="2" />
+                  <line x1="0" y1="-7" x2="0" y2="7" stroke="#FAF6F0" stroke-width="2" />
+                  <circle cx="0" cy="0" r="2.5" fill="#D4B26A" />
+                </g>
+              </g>
+
+              <g transform="translate(604, 30)">
+                <g class="press-gear-spin--reverse">
+                  <circle cx="0" cy="0" r="11" fill="#261E19" stroke="#D4B26A" stroke-width="2" />
+                  <circle cx="0" cy="0" r="7" fill="#A61B12" />
+                  <line x1="-7" y1="0" x2="7" y2="0" stroke="#FAF6F0" stroke-width="2" />
+                  <line x1="0" y1="-7" x2="0" y2="7" stroke="#FAF6F0" stroke-width="2" />
+                  <circle cx="0" cy="0" r="2.5" fill="#D4B26A" />
+                </g>
+              </g>
+
+              <!-- Calibration scale bar -->
+              <rect x="28" y="76" width="664" height="28" fill="#261E19" />
+              <line x1="28" y1="76" x2="692" y2="76" stroke="#D4B26A" stroke-width="1.5" />
+
+              <!-- Minor & major calibration ticks -->
+              <g stroke="#FAF6F0" stroke-width="1.5" opacity="0.55">
+                <line x1="104" y1="76" x2="104" y2="83" />
+                <line x1="120" y1="76" x2="120" y2="83" />
+                <line x1="136" y1="76" x2="136" y2="83" />
+                <line x1="152" y1="76" x2="152" y2="83" />
+                <line x1="184" y1="76" x2="184" y2="83" />
+                <line x1="200" y1="76" x2="200" y2="83" />
+                <line x1="216" y1="76" x2="216" y2="83" />
+                <line x1="232" y1="76" x2="232" y2="83" />
+                <line x1="264" y1="76" x2="264" y2="83" />
+                <line x1="280" y1="76" x2="280" y2="83" />
+                <line x1="296" y1="76" x2="296" y2="83" />
+                <line x1="312" y1="76" x2="312" y2="83" />
+                <line x1="344" y1="76" x2="344" y2="83" />
+                <line x1="376" y1="76" x2="376" y2="83" />
+                <line x1="408" y1="76" x2="408" y2="83" />
+                <line x1="424" y1="76" x2="424" y2="83" />
+                <line x1="440" y1="76" x2="440" y2="83" />
+                <line x1="456" y1="76" x2="456" y2="83" />
+                <line x1="488" y1="76" x2="488" y2="83" />
+                <line x1="504" y1="76" x2="504" y2="83" />
+                <line x1="520" y1="76" x2="520" y2="83" />
+                <line x1="536" y1="76" x2="536" y2="83" />
+                <line x1="568" y1="76" x2="568" y2="83" />
+                <line x1="584" y1="76" x2="584" y2="83" />
+                <line x1="600" y1="76" x2="600" y2="83" />
+                <line x1="616" y1="76" x2="616" y2="83" />
+              </g>
+              <g stroke="#D4B26A" stroke-width="2">
+                <line x1="168" y1="76" x2="168" y2="89" />
+                <line x1="248" y1="76" x2="248" y2="89" />
+                <line x1="328" y1="76" x2="328" y2="89" />
+                <line x1="392" y1="76" x2="392" y2="89" />
+                <line x1="472" y1="76" x2="472" y2="89" />
+                <line x1="552" y1="76" x2="552" y2="89" />
+              </g>
+
+              <!-- Sheet edge stops & center mark -->
+              <rect x="86" y="79" width="6" height="14" fill="#F07D00" />
+              <rect x="628" y="79" width="6" height="14" fill="#F07D00" />
+              <polygon points="354,96 366,96 360,84" fill="#D4B26A" />
+            </svg>
+
+            <div class="press-slot-mouth">
+              <span class="slot-guide"></span>
+              <span class="slot-opening"></span>
+              <span class="slot-guide"></span>
+            </div>
           </div>
         </div>
 
-        <div
-          class="status-box status-error"
-          id="form-failure"
-          role="alert"
-          tabindex="-1"
-          hidden
-        >
-          <div class="status-head">
-            <Icon name="alert-circle" size={20} />
-            <h3>We could not send your enquiry right now</h3>
-          </div>
-          <p id="form-failure-text"></p>
-          <p>Everything you typed is still below.</p>
-          <div class="btn-row" style="margin-top:0.25rem;">
-            <a
-              class="btn btn-whatsapp btn-sm"
-              id="failure-wa-link"
-              href={waUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Icon name="whatsapp" size={16} />
-              <span>Send on WhatsApp instead</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="hp-field" aria-hidden="true">
-          <label for="botcheck">Leave this field empty</label>
-          <input type="checkbox" id="botcheck" name="botcheck" tabindex="-1" autocomplete="off" />
-        </div>
-
-        <div class="field-grid">
-          <div class="field">
-            <label for="name">Your name <span class="req" aria-hidden="true">*</span></label>
-            <input
-              type="text"
-              id="name"
-              name="name"
-              autocomplete="name"
-              required
-              aria-describedby="name-error"
-            />
-            <span class="field-error" id="name-error"></span>
-          </div>
-
-          <div class="field">
-            <label for="business">Hotel, restaurant or café name <span class="req" aria-hidden="true">*</span></label>
-            <input
-              type="text"
-              id="business"
-              name="business"
-              autocomplete="organization"
-              required
-              aria-describedby="business-error"
-            />
-            <span class="field-error" id="business-error"></span>
-          </div>
-        </div>
-
-        <div class="field-grid">
-          <div class="field">
-            <label for="phone">Phone / WhatsApp number <span class="req" aria-hidden="true">*</span></label>
-            <input
-              type="tel"
-              id="phone"
-              name="phone"
-              inputmode="tel"
-              autocomplete="tel"
-              placeholder="e.g. 98817 43027"
-              required
-              aria-describedby="phone-hint phone-error"
-            />
-            <span class="field-hint" id="phone-hint">10-digit Indian mobile number (with or without +91).</span>
-            <span class="field-error" id="phone-error"></span>
-          </div>
-
-          <div class="field">
-            <label for="email">Email <span class="opt">(optional)</span></label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              inputmode="email"
-              autocomplete="email"
-              aria-describedby="email-error"
-            />
-            <span class="field-error" id="email-error"></span>
-          </div>
-        </div>
-
-        <div class="field-grid">
-          <div class="field">
-            <label for="category">Category <span class="req" aria-hidden="true">*</span></label>
-            <select id="category" name="category" required aria-describedby="category-error">
-              <option value="">Choose a category</option>
-              {ENQUIRY_CATEGORIES.map((cat) => (
-                <option value={cat}>{cat}</option>
-              ))}
-            </select>
-            <span class="field-error" id="category-error"></span>
-          </div>
-
-          <div class="field">
-            <label for="quantity">Approximate quantity <span class="opt">(optional)</span></label>
-            <input
-              type="text"
-              id="quantity"
-              name="quantity"
-              placeholder="e.g. 500 boxes, 1,000 sets"
-            />
-          </div>
-        </div>
-
-        <div class="field">
-          <label for="message">Message <span class="req" aria-hidden="true">*</span></label>
-          <textarea
-            id="message"
-            name="message"
-            required
-            placeholder="Items needed, size or custom branding details, and delivery city."
-            aria-describedby="message-error"
-          ></textarea>
-          <span class="field-error" id="message-error"></span>
-        </div>
-
-        <div class="btn-row">
-          <button type="submit" class="btn btn-primary" id="submit-btn">
-            <span class="spinner" id="submit-spinner" hidden aria-hidden="true"></span>
-            <span id="submit-btn-label">Send enquiry</span>
-          </button>
-          <a
-            class="btn btn-whatsapp"
-            id="direct-wa-link"
-            href={waUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+        <div class="press-delivery-chute">
+          <form
+            class="enquiry-form enquiry-sheet"
+            id="enquiry-form"
+            novalidate
+            data-web3forms-key={web3formsKey}
+            data-wa-number={SITE.whatsappNumber}
           >
-            <Icon name="whatsapp" size={18} />
-            <span>WhatsApp us</span>
-          </a>
-        </div>
-      </form>
+            <div class="sheet-slot-edge" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
 
-      <aside class="aside-card" aria-label="Direct contact details">
-        <h2>Prefer to call or visit?</h2>
-        <p class="lede" style="font-size:0.98rem;">
-          Speak with us directly during working hours ({SITE.hours}).
-        </p>
-        <p style="display:flex;align-items:center;gap:0.55rem;">
-          <Icon name="phone" size={18} />
-          <a href={`tel:${SITE.phoneTel}`} style="font-weight:700;">{SITE.phoneDisplay}</a>
-        </p>
-        <p style="display:flex;align-items:center;gap:0.55rem;">
-          <Icon name="mail" size={18} />
-          <a href={`mailto:${SITE.email}`} style="font-weight:700;">{SITE.email}</a>
-        </p>
-        <p style="display:flex;align-items:flex-start;gap:0.55rem;">
-          <Icon name="map-pin" size={18} />
-          <span>{SITE.addressLine1}<br />{SITE.addressLine2}</span>
-        </p>
-        <p style="display:flex;align-items:center;gap:0.55rem;">
-          <Icon name="clock" size={18} />
-          <span>{SITE.hours}</span>
-        </p>
+            <div class="sheet-trim-ticks" aria-hidden="true">
+              <span class="trim-tick trim-tick--tl"></span>
+              <span class="trim-tick trim-tick--tr"></span>
+            </div>
+
+            <div class="ticket-head">
+              <div>
+                <span class="ticket-code">Job Ticket &middot; AO-NGP</span>
+                <h2 class="ticket-title">Print &amp; Hospitality Specification</h2>
+              </div>
+              <span class="ticket-state-pill" id="ticket-state-pill">Draft</span>
+            </div>
+
+            <div class="ticket-spec-strip" aria-hidden="true">
+              <div class="spec-cell spec-cell--client">
+                <span class="spec-lbl">Client</span>
+                <span class="spec-val is-placeholder" id="preview-client">Property / Business</span>
+              </div>
+              <div class="spec-cell">
+                <span class="spec-lbl">Category</span>
+                <span class="spec-val is-placeholder" id="preview-category">Select below</span>
+              </div>
+              <div class="spec-cell">
+                <span class="spec-lbl">Est. Qty</span>
+                <span class="spec-val is-placeholder" id="preview-qty">On request</span>
+              </div>
+            </div>
+
+            <div
+              class="status-box status-error"
+              id="error-summary"
+              role="alert"
+              tabindex="-1"
+              hidden
+            >
+              <div class="status-head">
+                <Icon name="alert-circle" size={20} />
+                <h2 id="error-summary-title">Please fix the following before sending:</h2>
+              </div>
+              <ul id="error-summary-list"></ul>
+            </div>
+
+            <div
+              class="status-box status-success"
+              id="form-success"
+              role="status"
+              tabindex="-1"
+              hidden
+            >
+              <div class="status-head">
+                <Icon name="check-circle" size={22} />
+                <h2>Enquiry sent</h2>
+              </div>
+              <p>
+                Thank you. Your enquiry has been delivered to <strong>{SITE.email}</strong>. We
+                reply during working hours ({SITE.hours}).
+              </p>
+              <div class="btn-row" style="margin-top:0.35rem;">
+                <a
+                  class="btn btn-whatsapp"
+                  id="success-wa-link"
+                  href={waUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Icon name="whatsapp" size={18} />
+                  <span>Send same details on WhatsApp</span>
+                </a>
+                <button type="button" class="btn btn-outline" id="send-another-btn">
+                  Send another enquiry
+                </button>
+              </div>
+            </div>
+
+            <div
+              class="status-box status-error"
+              id="form-failure"
+              role="alert"
+              tabindex="-1"
+              hidden
+            >
+              <div class="status-head">
+                <Icon name="alert-circle" size={20} />
+                <h3>We could not send your enquiry right now</h3>
+              </div>
+              <p id="form-failure-text"></p>
+              <p>Everything you typed is still below.</p>
+              <div class="btn-row" style="margin-top:0.25rem;">
+                <a
+                  class="btn btn-whatsapp btn-sm"
+                  id="failure-wa-link"
+                  href={waUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Icon name="whatsapp" size={16} />
+                  <span>Send on WhatsApp instead</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="hp-field" aria-hidden="true">
+              <label for="botcheck">Leave this field empty</label>
+              <input type="checkbox" id="botcheck" name="botcheck" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="sheet-section">
+              <div class="sheet-section-head">
+                <span class="sheet-sec-num">01</span>
+                <h3 class="sheet-sec-title">Contact &amp; Property</h3>
+              </div>
+
+              <div class="field-grid">
+                <div class="field">
+                  <label for="name">Your name <span class="req" aria-hidden="true">*</span></label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    autocomplete="name"
+                    required
+                    aria-describedby="name-error"
+                  />
+                  <span class="field-error" id="name-error"></span>
+                </div>
+
+                <div class="field">
+                  <label for="business">
+                    Hotel, restaurant or café name <span class="req" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="business"
+                    name="business"
+                    autocomplete="organization"
+                    required
+                    aria-describedby="business-error"
+                  />
+                  <span class="field-error" id="business-error"></span>
+                </div>
+              </div>
+
+              <div class="field-grid">
+                <div class="field">
+                  <label for="phone">
+                    Phone / WhatsApp number <span class="req" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    inputmode="tel"
+                    autocomplete="tel"
+                    placeholder="e.g. 98817 43027"
+                    required
+                    aria-describedby="phone-hint phone-error"
+                  />
+                  <span class="field-hint" id="phone-hint">
+                    10-digit Indian mobile number (with or without +91).
+                  </span>
+                  <span class="field-error" id="phone-error"></span>
+                </div>
+
+                <div class="field">
+                  <label for="email">Email <span class="opt">(optional)</span></label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    inputmode="email"
+                    autocomplete="email"
+                    aria-describedby="email-error"
+                  />
+                  <span class="field-error" id="email-error"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="sheet-section">
+              <div class="sheet-section-head">
+                <span class="sheet-sec-num">02</span>
+                <h3 class="sheet-sec-title">Print / Supply Spec</h3>
+              </div>
+
+              {quickPresets.length > 0 && (
+                <div class="quick-cat-wrap">
+                  <span class="quick-cat-label" id="quick-cat-label">Common lines:</span>
+                  <div class="quick-cat-scroll" role="group" aria-labelledby="quick-cat-label">
+                    {quickPresets.map((preset) => (
+                      <button
+                        type="button"
+                        class="quick-cat-btn"
+                        data-quick-cat={preset.value}
+                        aria-pressed="false"
+                      >
+                        {preset.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <div class="field-grid">
+                <div class="field">
+                  <label for="category">Category <span class="req" aria-hidden="true">*</span></label>
+                  <select id="category" name="category" required aria-describedby="category-error">
+                    <option value="">Choose a category</option>
+                    {ENQUIRY_CATEGORIES.map((cat) => (
+                      <option value={cat}>{cat}</option>
+                    ))}
+                  </select>
+                  <span class="field-error" id="category-error"></span>
+                </div>
+
+                <div class="field">
+                  <label for="quantity">
+                    Approximate quantity <span class="opt">(optional)</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="quantity"
+                    name="quantity"
+                    placeholder="e.g. 500 boxes, 1,000 sets"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="sheet-section">
+              <div class="sheet-section-head">
+                <span class="sheet-sec-num">03</span>
+                <h3 class="sheet-sec-title">Job Notes</h3>
+              </div>
+
+              <div class="field">
+                <label for="message">Message <span class="req" aria-hidden="true">*</span></label>
+                <textarea
+                  id="message"
+                  name="message"
+                  required
+                  placeholder="Items needed, size or custom branding details, and delivery city."
+                  aria-describedby="message-error"
+                ></textarea>
+                <span class="field-error" id="message-error"></span>
+              </div>
+            </div>
+
+            <div class="sheet-actions">
+              <div class="btn-row">
+                <button type="submit" class="btn btn-primary" id="submit-btn">
+                  <span class="spinner" id="submit-spinner" hidden aria-hidden="true"></span>
+                  <span id="submit-btn-label">Send enquiry</span>
+                </button>
+                <a
+                  class="btn btn-whatsapp"
+                  id="direct-wa-link"
+                  href={waUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Icon name="whatsapp" size={18} />
+                  <span>WhatsApp us</span>
+                </a>
+              </div>
+              <p class="sheet-dispatch-note">
+                Direct dispatch to {SITE.email} &middot; Reply during working hours ({SITE.hours}).
+              </p>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <aside class="aside-card press-desk-card" aria-label="Direct contact details">
+        <div class="desk-card-head">
+          <span>Press Desk &middot; Direct Card</span>
+          <span>Nagpur</span>
+        </div>
+
+        <div class="desk-card-body">
+          <h2>Prefer to call or visit?</h2>
+          <p class="desk-card-lede">
+            Speak directly with our press and hospitality supply desk during working hours ({SITE.hours}).
+          </p>
+
+          <ul class="desk-contact-list">
+            <li class="desk-contact-row">
+              <Icon name="phone" size={18} />
+              <div class="desk-contact-meta">
+                <span class="desk-contact-lbl">Phone / WhatsApp</span>
+                <a class="desk-contact-val" href={`tel:${SITE.phoneTel}`}>{SITE.phoneDisplay}</a>
+              </div>
+            </li>
+
+            <li class="desk-contact-row">
+              <Icon name="mail" size={18} />
+              <div class="desk-contact-meta">
+                <span class="desk-contact-lbl">Email</span>
+                <a class="desk-contact-val" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+              </div>
+            </li>
+
+            <li class="desk-contact-row">
+              <Icon name="map-pin" size={18} />
+              <div class="desk-contact-meta">
+                <span class="desk-contact-lbl">Press Address</span>
+                <span class="desk-contact-val">
+                  {SITE.addressLine1}<br />{SITE.addressLine2}
+                </span>
+                <a
+                  class="desk-map-link"
+                  href={SITE.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>Open in Google Maps</span>
+                  <Icon name="arrow-right" size={15} />
+                </a>
+              </div>
+            </li>
+
+            <li class="desk-contact-row">
+              <Icon name="clock" size={18} />
+              <div class="desk-contact-meta">
+                <span class="desk-contact-lbl">Working Hours</span>
+                <span class="desk-contact-val">{SITE.hours}</span>
+              </div>
+            </li>
+          </ul>
+
+          <div class="desk-process-box">
+            <h3>How enquiries work</h3>
+            <ol class="desk-steps">
+              <li>
+                <span class="desk-step-num">01</span>
+                <span>Share your property name, category and approximate quantity.</span>
+              </li>
+              <li>
+                <span class="desk-step-num">02</span>
+                <span>We follow up by phone or WhatsApp to confirm sizes, paper or pack specs.</span>
+              </li>
+              <li>
+                <span class="desk-step-num">03</span>
+                <span>Samples and rates are coordinated directly from our Narendra Nagar desk.</span>
+              </li>
+            </ol>
+          </div>
+
+          <div class="desk-browse-links">
+            <a class="text-link" href="/products">
+              <span>Browse products</span>
+              <Icon name="arrow-right" size={16} />
+            </a>
+            <a class="text-link" href="/work">
+              <span>View print work</span>
+              <Icon name="arrow-right" size={16} />
+            </a>
+          </div>
+        </div>
       </aside>
     </div>
   </section>
@@ -251,6 +601,16 @@ const waUrl = buildWhatsappUrl();
     if (form) {
       const accessKey = (form.dataset.web3formsKey || '').trim();
       const waNumber = form.dataset.waNumber || '919881743027';
+
+      const pressAssembly = document.getElementById('press-assembly');
+      const pressStatusText = document.getElementById('press-status-text');
+      const ticketStatePill = document.getElementById('ticket-state-pill');
+      const previewClient = document.getElementById('preview-client');
+      const previewCategory = document.getElementById('preview-category');
+      const previewQty = document.getElementById('preview-qty');
+      const quickCatBtns = Array.from(
+        form.querySelectorAll<HTMLButtonElement>('[data-quick-cat]')
+      );
 
       const nameEl = form.querySelector<HTMLInputElement>('#name')!;
       const businessEl = form.querySelector<HTMLInputElement>('#business')!;
@@ -273,13 +633,68 @@ const waUrl = buildWhatsappUrl();
       const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement;
       const submitSpinner = document.getElementById('submit-spinner')!;
       const submitLabel = document.getElementById('submit-btn-label')!;
+      const defaultWaHref = directWaLink.href;
+
+      type PressState = 'ready' | 'printing' | 'dispatched' | 'halted';
+      const pressCopy: Record<PressState, { readout: string; pill: string }> = {
+        ready: {
+          readout: 'NAGPUR PRESS · READY FOR JOB TICKET',
+          pill: 'Draft',
+        },
+        printing: {
+          readout: 'FEEDING & SENDING…',
+          pill: 'Sending',
+        },
+        dispatched: {
+          readout: 'JOB TICKET DISPATCHED ✓',
+          pill: 'Dispatched ✓',
+        },
+        halted: {
+          readout: 'PRESS PAUSED · RETRY OR WHATSAPP',
+          pill: 'Paused',
+        },
+      };
+
+      const setPressState = (state: PressState) => {
+        if (pressAssembly) {
+          pressAssembly.setAttribute('data-press-state', state);
+        }
+        if (pressStatusText) {
+          pressStatusText.textContent = pressCopy[state].readout;
+        }
+        if (ticketStatePill) {
+          ticketStatePill.textContent = pressCopy[state].pill;
+        }
+      };
+
+      const setPreviewVal = (el: HTMLElement | null, value: string, fallback: string) => {
+        if (!el) return;
+        const clean = value.trim();
+        el.textContent = clean || fallback;
+        el.classList.toggle('is-placeholder', !clean);
+      };
+
+      const syncTicket = () => {
+        setPreviewVal(previewClient, businessEl.value, 'Property / Business');
+        setPreviewVal(previewCategory, categoryEl.value, 'Select below');
+        setPreviewVal(previewQty, quantityEl.value, 'On request');
+      };
+
+      const syncQuickPills = () => {
+        const current = categoryEl.value.trim();
+        quickCatBtns.forEach((btn) => {
+          const isMatch = btn.dataset.quickCat === current;
+          btn.setAttribute('aria-pressed', String(isMatch));
+        });
+      };
 
       // Pre-select category from ?category=
       const params = new URLSearchParams(window.location.search);
       const requestedCategory = params.get('category');
       if (requestedCategory) {
+        const target = requestedCategory.trim().toLowerCase();
         const match = Array.from(categoryEl.options).find(
-          (opt) => opt.value.toLowerCase() === requestedCategory.toLowerCase()
+          (opt) => opt.value.toLowerCase() === target
         );
         if (match) categoryEl.value = match.value;
       }
@@ -346,24 +761,43 @@ const waUrl = buildWhatsappUrl();
         return `https://wa.me/${waNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
       };
 
-      // Keep direct WhatsApp button synced with anything typed so far
+      // Keep direct WhatsApp button & live Job Ticket synced with anything typed so far
       const syncDirectWa = () => {
         const hasInput = [nameEl, businessEl, phoneEl, emailEl, categoryEl, quantityEl, messageEl].some(
           (el) => el.value.trim().length > 0
         );
-        if (hasInput) {
-          directWaLink.href = buildWaDraft();
+        directWaLink.href = hasInput ? buildWaDraft() : defaultWaHref;
+      };
+
+      const handleFormUpdate = () => {
+        syncTicket();
+        syncQuickPills();
+        syncDirectWa();
+        if (pressAssembly?.getAttribute('data-press-state') === 'halted') {
+          setPressState('ready');
         }
       };
 
-      // Inline blur validation & live WhatsApp draft sync
+      quickCatBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.quickCat || '';
+          if (!val) return;
+          categoryEl.value = val;
+          setFieldError('category', '');
+          handleFormUpdate();
+        });
+      });
+
+      // Inline blur validation & live WhatsApp / ticket sync
       Object.keys(validators).forEach((id) => {
         fields[id].addEventListener('blur', () => {
           setFieldError(id, validators[id]());
         });
       });
-      form.addEventListener('input', syncDirectWa);
-      form.addEventListener('change', syncDirectWa);
+      form.addEventListener('input', handleFormUpdate);
+      form.addEventListener('change', handleFormUpdate);
+      syncTicket();
+      syncQuickPills();
       if (requestedCategory) syncDirectWa();
 
       sendAnotherBtn.addEventListener('click', () => {
@@ -372,6 +806,15 @@ const waUrl = buildWhatsappUrl();
         failureBox.hidden = true;
         errorSummary.hidden = true;
         Object.keys(fields).forEach((id) => setFieldError(id, ''));
+        setPressState('ready');
+        syncTicket();
+        syncQuickPills();
+        syncDirectWa();
+        if (pressAssembly) {
+          pressAssembly.classList.remove('is-refeeding');
+          void pressAssembly.offsetWidth;
+          pressAssembly.classList.add('is-refeeding');
+        }
         nameEl.focus();
       });
 
@@ -418,6 +861,7 @@ const waUrl = buildWhatsappUrl();
           failureText.textContent =
             'The online enquiry form is not connected to the email service yet. Please send the same details on WhatsApp or call +91 98817 43027.';
           failureBox.hidden = false;
+          setPressState('halted');
           failureBox.focus();
           return;
         }
@@ -425,6 +869,7 @@ const waUrl = buildWhatsappUrl();
         submitBtn.disabled = true;
         submitSpinner.hidden = false;
         submitLabel.textContent = 'Sending…';
+        setPressState('printing');
 
         try {
           const payload = {
@@ -454,6 +899,7 @@ const waUrl = buildWhatsappUrl();
           if (res.ok && data && data.success === true) {
             successWaLink.href = buildWaDraft();
             successBox.hidden = false;
+            setPressState('dispatched');
             successBox.focus();
           } else {
             failureWaLink.href = buildWaDraft();
@@ -461,6 +907,7 @@ const waUrl = buildWhatsappUrl();
               (data && typeof data.message === 'string' && data.message) ||
               'The enquiry service did not confirm delivery. Please try again or use WhatsApp.';
             failureBox.hidden = false;
+            setPressState('halted');
             failureBox.focus();
           }
         } catch {
@@ -468,6 +915,7 @@ const waUrl = buildWhatsappUrl();
           failureText.textContent =
             'Network error while sending. Please check your connection and try again, or use WhatsApp.';
           failureBox.hidden = false;
+          setPressState('halted');
           failureBox.focus();
         } finally {
           submitBtn.disabled = false;
@@ -478,4 +926,3 @@ const waUrl = buildWhatsappUrl();
     }
   </script>
 </BaseLayout>
-

@@ -30,10 +30,13 @@ export function buildWhatsappUrl(message: string = SITE.defaultWhatsappMessage):
   return `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
-/** Verified client names from Annapurna Offset brochure PDF p.2 (spelling corrected, approved). */
+/** Verified client names from Annapurna Offset brochure PDF p.2 + approved hospitality partners. */
 export const CLIENTS = [
-  'Central Railway',
   'Radisson Blu Hotel Nagpur',
+  'Essentia Luxury Hotel & Convention Nagpur',
+  'Romeo Lane Nagpur',
+  'Farzi Cafe (Mishash Hospitality)',
+  'Central Railway',
   'Haldiram International Pvt. Ltd.',
   'The Nagpur Ashok',
   'Le Méridien Nagpur',
@@ -45,10 +48,137 @@ export const CLIENTS = [
   'Sayaji Hotels',
 ] as const;
 
+export type AssociationWorkFilterId =
+  | 'radisson-blu'
+  | 'essentia'
+  | 'romeo-lane'
+  | 'farzi-cafe'
+  | 'grand-icon';
+
+export interface ClientAssociation {
+  name: string;
+  sector: string;
+  city: string;
+  workFilterId: AssociationWorkFilterId | null;
+  summary: string;
+}
+
+/** Factual metadata for approved hospitality and corporate associations. */
+export const CLIENT_ASSOCIATIONS: ClientAssociation[] = [
+  {
+    name: 'Radisson Blu Hotel Nagpur',
+    sector: 'Hotel & dining venues',
+    city: 'Nagpur',
+    workFilterId: 'radisson-blu',
+    summary:
+      'Printed ceramic mugs, envelopes, breakfast posters, 2.5 × 2.5 ft vinyl graphics and festive dining print across hotel outlets including TCK — The Creative Kitchen, Indiya Oye, Ni Hao and Ethyl.',
+  },
+  {
+    name: 'Essentia Luxury Hotel & Convention Nagpur',
+    sector: 'Hotel & convention property',
+    city: 'Nagpur',
+    workFilterId: 'essentia',
+    summary:
+      'Promotional standees (Dimsum Menu, Sizzler Carnival, Vidarbha Saoji Express), 3 × 2 ft banquet feedback sunboard and seasonal event print.',
+  },
+  {
+    name: 'Romeo Lane Nagpur',
+    sector: 'Hospitality & dining',
+    city: 'Nagpur',
+    workFilterId: 'romeo-lane',
+    summary: 'Large-format venue banner print pairing interior dining photography with property branding.',
+  },
+  {
+    name: 'Farzi Cafe (Mishash Hospitality)',
+    sector: 'Restaurant & hospitality',
+    city: 'Maharashtra',
+    workFilterId: 'farzi-cafe',
+    summary: 'Trilingual FL-III excise licence signage board printed in Marathi, Hindi and English.',
+  },
+  {
+    name: 'The Grand Icon',
+    sector: 'Hospitality property',
+    city: 'Chandrapur',
+    workFilterId: 'grand-icon',
+    summary: 'Visiting card design mockups in charcoal and gold tones for Chandrapur (labelled Design mockup).',
+  },
+  {
+    name: 'Central Railway',
+    sector: 'Railways & institutional',
+    city: 'Nagpur & region',
+    workFilterId: null,
+    summary: 'Listed institutional client in the Annapurna Offset brochure.',
+  },
+  {
+    name: 'Haldiram International Pvt. Ltd.',
+    sector: 'Food & hospitality group',
+    city: 'Nagpur & India',
+    workFilterId: null,
+    summary: 'Listed food and hospitality client in the Annapurna Offset brochure.',
+  },
+  {
+    name: 'The Nagpur Ashok',
+    sector: 'Hotel',
+    city: 'Nagpur',
+    workFilterId: null,
+    summary: 'Listed Nagpur hotel client in the Annapurna Offset brochure.',
+  },
+  {
+    name: 'Le Méridien Nagpur',
+    sector: 'Hotel',
+    city: 'Nagpur',
+    workFilterId: null,
+    summary: 'Listed Nagpur hotel client in the Annapurna Offset brochure.',
+  },
+  {
+    name: 'Hyatt Raipur',
+    sector: 'Hotel',
+    city: 'Raipur',
+    workFilterId: null,
+    summary: 'Listed regional hotel client in the Annapurna Offset brochure.',
+  },
+  {
+    name: 'Hotel Centre Point (Nagpur & Vashi)',
+    sector: 'Hotel',
+    city: 'Nagpur & Vashi',
+    workFilterId: null,
+    summary: 'Listed hotel client in the Annapurna Offset brochure.',
+  },
+  {
+    name: 'Hotel Hardeo',
+    sector: 'Hotel',
+    city: 'Nagpur',
+    workFilterId: null,
+    summary: 'Listed Nagpur hotel client in the Annapurna Offset brochure.',
+  },
+  {
+    name: 'Nagpur Airport',
+    sector: 'Aviation & institutional',
+    city: 'Nagpur',
+    workFilterId: null,
+    summary: 'Listed Nagpur aviation client in the Annapurna Offset brochure.',
+  },
+  {
+    name: 'Ginger Hotels',
+    sector: 'Hotel group',
+    city: 'Regional & India',
+    workFilterId: null,
+    summary: 'Listed hotel chain client in the Annapurna Offset brochure.',
+  },
+  {
+    name: 'Sayaji Hotels',
+    sector: 'Hotel group',
+    city: 'Regional & India',
+    workFilterId: null,
+    summary: 'Listed hotel group client in the Annapurna Offset brochure.',
+  },
+];
+
 export const ENQUIRY_CATEGORIES = [
   'Stationery & printed cards',
   'Menus & table print',
   'Signage & licence boards',
+  'Standees, sunboards & event print',
   'Branded merchandise & mugs',
   'Printed cups & packaging',
   'Dry amenities',
@@ -201,4 +331,3 @@ export const PRODUCT_GROUPS: ProductGroup[] = [
     ],
   },
 ];
-

@@ -1,0 +1,568 @@
+/* Annapurna Offset — Gallery (/work) & Catalogue (/products) Styles
+   Uses brochure tokens from global.css. Zero gradients, zero shadowed card grids,
+   WCAG AA contrast >= 4.5:1, 360px mobile-first zero horizontal overflow.
+*/
+
+/* ==========================================================================
+   Shared Editorial Notice Strip
+   ========================================================================== */
+
+.press-notice-strip {
+  margin-top: 0.35rem;
+  padding: 0.75rem 1rem;
+  background: var(--bg);
+  border: 1px solid var(--rule-strong);
+  border-left: 4px solid var(--brand-orange);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}
+
+.press-notice-lead {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.press-notice-lead svg {
+  color: var(--brand-red);
+  flex-shrink: 0;
+}
+
+.press-notice-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--bg-tint);
+  color: var(--brand-brown-text);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Work Gallery (/work) — Filter Desk & Dual Filter Bars
+   ========================================================================== */
+
+.work-filter-desk {
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--rule-strong);
+  background: var(--bg-warm);
+  padding: 1rem;
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+@media (min-width: 720px) {
+  .work-filter-desk {
+    padding: 1.25rem 1.35rem;
+  }
+}
+
+.work-filter-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.work-filter-status-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.85rem;
+  min-width: 0;
+}
+
+.work-filter-desk .filter-count {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: normal;
+}
+
+.filter-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding: 0.4rem 0.85rem;
+  background: var(--bg);
+  color: var(--brand-red);
+  border: 1.5px solid var(--brand-red);
+  border-radius: var(--radius);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.filter-reset-btn:hover,
+.filter-reset-btn:focus-visible {
+  background: var(--brand-red);
+  color: #fff;
+}
+
+.filter-reset-btn[hidden] {
+  display: none;
+}
+
+.work-filter-groups {
+  display: grid;
+  gap: 0.95rem;
+}
+
+@media (min-width: 920px) {
+  .work-filter-groups {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    align-items: start;
+  }
+}
+
+.work-filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.filter-group-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brand-brown-text);
+}
+
+.work-filter-desk .filter-bar,
+.partner-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0;
+}
+
+.work-filter-desk .filter-btn {
+  min-height: 44px;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.88rem;
+  max-width: 100%;
+  text-align: left;
+  line-height: 1.25;
+}
+
+.filter-btn--partner[aria-pressed='true'] {
+  background: var(--brand-red);
+  color: #fff;
+  border-color: var(--brand-red);
+}
+
+.filter-btn--partner:hover {
+  border-color: var(--brand-red);
+}
+
+/* ==========================================================================
+   Work Gallery (/work) — Tactile Press-Plate Presentation
+   ========================================================================== */
+
+.plate {
+  min-width: 0;
+}
+
+@keyframes plate-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.plate.is-entering {
+  animation: plate-sheet-in 210ms ease-out;
+}
+
+.plate-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.plate-reg-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.plate-reg-mark svg {
+  color: var(--brand-brown-text);
+  flex-shrink: 0;
+}
+
+/* Mat with corner trim ticks (zero artwork overlap, zero overflow at 360px) */
+.plate-frame-mat {
+  position: relative;
+  padding: 6px;
+  background: var(--bg-warm);
+  border: 1px solid var(--rule);
+}
+
+.trim-tick {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+}
+
+.trim-tick--tl {
+  top: 2px;
+  left: 2px;
+  border-top: 1.5px solid var(--brand-brown);
+  border-left: 1.5px solid var(--brand-brown);
+}
+
+.trim-tick--tr {
+  top: 2px;
+  right: 2px;
+  border-top: 1.5px solid var(--brand-brown);
+  border-right: 1.5px solid var(--brand-brown);
+}
+
+.trim-tick--bl {
+  bottom: 2px;
+  left: 2px;
+  border-bottom: 1.5px solid var(--brand-brown);
+  border-left: 1.5px solid var(--brand-brown);
+}
+
+.trim-tick--br {
+  bottom: 2px;
+  right: 2px;
+  border-bottom: 1.5px solid var(--brand-brown);
+  border-right: 1.5px solid var(--brand-brown);
+}
+
+.plate-frame-mat .plate-btn {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--rule-strong);
+  background: var(--bg-tint);
+}
+
+.plate-frame-mat .plate-btn--contain {
+  background: var(--bg-tint);
+  padding: 0.65rem;
+}
+
+.plate-frame-mat .plate-btn--contain img {
+  object-fit: contain;
+  max-height: 460px;
+  margin-inline: auto;
+}
+
+.plate-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.45rem;
+  margin-top: 0.15rem;
+}
+
+.tag-client {
+  background: var(--bg-tint);
+  color: var(--ink);
+  border: 1px solid var(--rule-strong);
+  border-left: 3px solid var(--brand-red);
+}
+
+.tag-spec {
+  background: var(--bg-warm);
+  color: var(--ink-muted);
+  border: 1px solid var(--rule-strong);
+}
+
+/* Empty filter state */
+.work-empty-state {
+  border: 1.5px dashed var(--rule-strong);
+  background: var(--bg-warm);
+  padding: 2rem 1.25rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 1rem;
+}
+
+.work-empty-state[hidden] {
+  display: none;
+}
+
+.work-empty-state h2 {
+  font-size: 1.35rem;
+}
+
+.work-empty-state p {
+  color: var(--ink-muted);
+  max-width: 48ch;
+}
+
+/* Lightbox extras */
+.lightbox-bar-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.75rem;
+}
+
+.lightbox-plate-id {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--brand-brown-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.lightbox-subtitle {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--brand-brown-text);
+  margin-top: 0.2rem;
+}
+
+/* ==========================================================================
+   Products & Amenities (/products)
+   ========================================================================== */
+
+.products-jump-wrap {
+  top: var(--header-h);
+}
+
+.products-jump-scroll a {
+  gap: 0.38rem;
+}
+
+@media (min-width: 960px) {
+  .products-jump-scroll {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    gap: 0.4rem;
+    padding-bottom: 0;
+  }
+
+  .products-jump-scroll a {
+    padding: 0.35rem 0.7rem;
+    font-size: 0.83rem;
+  }
+}
+
+.jump-num {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--brand-brown-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.products-jump-scroll a.is-active .jump-num {
+  color: var(--brand-gold);
+}
+
+.product-num-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.product-num-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--brand-brown-text);
+  font-variant-numeric: tabular-nums;
+  border-left: 3px solid var(--brand-orange);
+  padding-left: 0.55rem;
+}
+
+.product-info {
+  min-width: 0;
+}
+
+.product-subsection-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.spec-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+}
+
+.spec-list li::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--brand-orange);
+  flex-shrink: 0;
+  transform: translateY(-0.18em);
+}
+
+.branding-callout {
+  border: 1px solid var(--rule-strong);
+  border-left: 4px solid var(--brand-red);
+  background: var(--bg-warm);
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.product-section:nth-of-type(even) .branding-callout {
+  background: var(--bg);
+}
+
+.branding-callout-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brand-red);
+}
+
+.branding-callout p {
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}
+
+.product-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  padding-top: 0.45rem;
+}
+
+.product-gallery {
+  min-width: 0;
+}
+
+@media (min-width: 860px) {
+  .product-gallery--sticky {
+    position: sticky;
+    top: calc(var(--header-h) + 76px);
+    align-self: start;
+  }
+}
+
+.product-gallery figure {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.product-gallery figure.contain-tint img {
+  background: var(--bg-tint);
+}
+
+.product-gallery figure.tall img {
+  aspect-ratio: 3 / 4;
+}
+
+.product-gallery figure.square img {
+  aspect-ratio: 1 / 1;
+}
+
+.product-gallery figure.banner img {
+  aspect-ratio: 2 / 1;
+}
+
+.product-gallery figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.product-fig-partner {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-brown-text);
+}
+
+/* Format visual showcase grid (Standees, Sunboards & Banners) */
+.showcase-formats-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+}
+
+@media (min-width: 520px) {
+  .showcase-formats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.showcase-format-card {
+  border: 1px solid var(--rule-strong);
+  border-top: 3px solid var(--brand-brown);
+  background: var(--bg);
+  padding: 0.85rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.showcase-format-card strong {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  color: var(--ink);
+}
+
+.showcase-format-card span {
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plate.is-entering {
+    animation: none !important;
+  }
+}

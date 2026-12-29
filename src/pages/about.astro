@@ -1,9 +1,56 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
-import { SITE, CLIENTS, buildWhatsappUrl } from '../data/site';
+import AssociationDossier from '../components/AssociationDossier.astro';
+import { SITE, CLIENT_ASSOCIATIONS, buildWhatsappUrl } from '../data/site';
 
 const waUrl = buildWhatsappUrl();
+
+const capabilities = [
+  {
+    num: '01',
+    icon: 'printer' as const,
+    title: 'Stationery & commercial print',
+    desc: 'Menu cards, visiting cards, letterheads, envelopes, invoice books, laundry books, registers and festive dining creatives.',
+  },
+  {
+    num: '02',
+    icon: 'layers' as const,
+    title: 'Standees, sunboards & signage',
+    desc: '3 × 2 ft standees, banquet feedback sunboards, wide venue banners, square vinyl graphics, FL-III boards and metal letters.',
+  },
+  {
+    num: '03',
+    icon: 'building' as const,
+    title: 'Hospitality guest amenities',
+    desc: 'Dry kits, soaps and bath liquids, tea/coffee tray items and the Biotique Advanced Ayurveda hospitality collection.',
+  },
+  {
+    num: '04',
+    icon: 'package' as const,
+    title: 'Packaging & branded merchandise',
+    desc: 'Window die-cut rigid gift boxes, custom printed cups and photo or logo-printed ceramic mugs.',
+  },
+];
+
+const civicClientNames = new Set(['Central Railway', 'Nagpur Airport']);
+const diningClientNames = new Set([
+  'Romeo Lane Nagpur',
+  'Farzi Cafe (Mishash Hospitality)',
+  'Haldiram International Pvt. Ltd.',
+]);
+
+const hotelClients = CLIENT_ASSOCIATIONS.filter(
+  (c) => !civicClientNames.has(c.name) && !diningClientNames.has(c.name)
+);
+const diningClients = CLIENT_ASSOCIATIONS.filter((c) => diningClientNames.has(c.name));
+const civicClients = CLIENT_ASSOCIATIONS.filter((c) => civicClientNames.has(c.name));
+
+const clientGroups = [
+  { title: 'Hotels & convention properties', items: hotelClients },
+  { title: 'Dining, lounges & food groups', items: diningClients },
+  { title: 'Transit & institutional', items: civicClients },
+];
 ---
 <BaseLayout
   title="About & Contact — Annapurna Offset, Nagpur"
@@ -12,12 +59,15 @@ const waUrl = buildWhatsappUrl();
 >
   <section class="page-hero">
     <div class="container">
-      <span class="eyebrow">About &amp; contact</span>
+      <div class="page-hero-meta">
+        <span class="eyebrow">About &amp; contact</span>
+        <span class="plate-index">{SITE.yearsInBusiness} YEARS &middot; TEAM OF {SITE.teamSize}</span>
+      </div>
       <h1>{SITE.yearsInBusiness} years supplying Nagpur &amp; Vidarbha</h1>
       <p class="lede">
         Annapurna Offset is a printing and hospitality-supplies business based in Narendra Nagar,
-        Nagpur, with a team of {SITE.teamSize} people serving hotels, restaurants, cafés and
-        corporate properties across {SITE.areaServed}.
+        Nagpur, with a team of {SITE.teamSize} people serving hotels, convention venues,
+        restaurants, cafés and institutional properties across {SITE.areaServed}.
       </p>
     </div>
   </section>
@@ -25,6 +75,7 @@ const waUrl = buildWhatsappUrl();
   <section class="section">
     <div class="container facts-grid">
       <div>
+        <span class="plate-index" style="margin-bottom:0.5rem;">PRESS DESK SPECIFICATION</span>
         <h2 style="margin-bottom:1.1rem;">Business details</h2>
         <dl class="facts-list">
           <div class="facts-row">
@@ -71,15 +122,20 @@ const waUrl = buildWhatsappUrl();
       </div>
 
       <div>
+        <span class="plate-index" style="margin-bottom:0.5rem;">WORKSHOP LOCATION</span>
         <h2 style="margin-bottom:1.1rem;">Find us</h2>
-        <div class="map-frame">
-          <iframe
-            title="Map showing Annapurna Offset at 37, Arvind Society, Narendra Nagar, Nagpur 440015"
-            src={SITE.mapsEmbedUrl}
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            allowfullscreen
-          ></iframe>
+        <div class="press-crop">
+          <div class="press-crop-inner">
+            <div class="map-frame">
+              <iframe
+                title="Map showing Annapurna Offset at 37, Arvind Society, Narendra Nagar, Nagpur 440015"
+                src={SITE.mapsEmbedUrl}
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </div>
         </div>
         <p style="margin-top:0.75rem;">
           <a class="text-link" href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer">
@@ -87,22 +143,116 @@ const waUrl = buildWhatsappUrl();
             <span>Open in Google Maps</span>
           </a>
         </p>
+
+        <div class="press-floor-note" style="margin-top:1.25rem;" data-reveal>
+          <span class="press-floor-note-icon" aria-hidden="true">
+            <Icon name="camera" size={20} />
+          </span>
+          <div>
+            <strong>Press floor &amp; machinery photos</strong>
+            <p>
+              Our website currently showcases finished printed work and supplied hospitality
+              amenities. Press floor and machinery photography from our Narendra Nagar workshop will
+              be added in an upcoming update.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section section-warm" aria-labelledby="about-clients-heading">
+  <section class="section section-warm" aria-labelledby="about-what-heading">
     <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Client list</span>
-        <h2 id="about-clients-heading">Organisations listed in our brochure</h2>
+      <div class="section-head section-head--split" data-reveal>
+        <div>
+          <span class="eyebrow">Scope of supply</span>
+          <h2 id="about-what-heading" style="margin-top:0.5rem;">What Annapurna Offset handles</h2>
+        </div>
+        <a class="text-link" href="/products">
+          <span>View product catalogue</span>
+          <Icon name="arrow-right" size={16} />
+        </a>
       </div>
-      <ul class="client-list">
-        {CLIENTS.map((client) => (
-          <li>{client}</li>
+
+      <ul class="capabilities-list">
+        {capabilities.map((cap, idx) => (
+          <li class="capability-item" data-reveal data-reveal-delay={String(idx + 1)}>
+            <div class="capability-head">
+              <span class="plate-index">DIV {cap.num}</span>
+              <Icon name={cap.icon} size={18} />
+            </div>
+            <h3>{cap.title}</h3>
+            <p>{cap.desc}</p>
+          </li>
         ))}
       </ul>
     </div>
   </section>
-</BaseLayout>
 
+  <AssociationDossier
+    sectionId="about-associations"
+    eyebrow="Major associations"
+    heading="Selected hospitality & dining partners"
+    lede="Examples of printed work produced for Radisson Blu Hotel Nagpur (TCK — The Creative Kitchen, Indiya Oye, Ni Hao & Ethyl), Essentia Luxury Hotel & Convention Nagpur, Romeo Lane Nagpur and Farzi Cafe."
+    warm={false}
+  />
+
+  <section class="section section-warm" aria-labelledby="about-clients-heading">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <span class="eyebrow">Verified client roster</span>
+        <h2 id="about-clients-heading" style="margin-top:0.5rem;">
+          Hospitality, dining &amp; corporate organisations we work with
+        </h2>
+        <p class="lede" style="margin-top:0.45rem;">
+          All listed partners are from our approved brochure and verified print deliverables.
+        </p>
+      </div>
+
+      <div class="client-groups" data-reveal>
+        {clientGroups.map((group) => (
+          <div class="client-group">
+            <h3 class="client-group-title">{group.title}</h3>
+            <ul class="client-group-list">
+              {group.items.map((client) => (
+                <li>
+                  {client.workFilterId ? (
+                    <a
+                      class="client-group-name"
+                      href={`/work?client=${encodeURIComponent(client.workFilterId)}`}
+                    >
+                      {client.name}
+                    </a>
+                  ) : (
+                    <span class="client-group-name">{client.name}</span>
+                  )}
+                  <span class="client-group-note">
+                    {client.city} &mdash; {client.summary}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band" aria-labelledby="about-cta-heading">
+    <div class="container cta-band-inner">
+      <div>
+        <h2 id="about-cta-heading">Ready to discuss a print run or amenity order?</h2>
+        <p style="margin-top:0.45rem;">
+          Share your requirement online or visit us at {SITE.addressLine1}, Nagpur ({SITE.hours}).
+        </p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/enquiry">Send enquiry</a>
+        <a class="btn btn-whatsapp" href={waUrl} target="_blank" rel="noopener noreferrer">
+          <Icon name="whatsapp" size={18} />
+          <span>WhatsApp us</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
