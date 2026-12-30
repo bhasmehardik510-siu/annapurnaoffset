@@ -30,15 +30,18 @@ export function buildWhatsappUrl(message: string = SITE.defaultWhatsappMessage):
   return `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
-/** Verified client names from Annapurna Offset brochure PDF p.2 + approved hospitality partners. */
+/** Verified client names from Annapurna Offset brochure PDF p.2 + approved hospitality & corporate partners. */
 export const CLIENTS = [
   'Radisson Blu Hotel Nagpur',
   'Essentia Luxury Hotel & Convention Nagpur',
   'Romeo Lane Nagpur',
   'Farzi Cafe (Mishash Hospitality)',
+  'The Nagpur Ashok',
+  'IIM Nagpur',
+  'Excel (A Subsidiary of Greaves)',
+  'Deloitte, Hitachi & GEICO',
   'Central Railway',
   'Haldiram International Pvt. Ltd.',
-  'The Nagpur Ashok',
   'Le Méridien Nagpur',
   'Hyatt Raipur',
   'Hotel Centre Point (Nagpur & Vashi)',
@@ -53,6 +56,8 @@ export type AssociationWorkFilterId =
   | 'essentia'
   | 'romeo-lane'
   | 'farzi-cafe'
+  | 'nagpur-ashok'
+  | 'corporate-gifting'
   | 'grand-icon';
 
 export interface ClientAssociation {
@@ -118,10 +123,47 @@ export const CLIENT_ASSOCIATIONS: ClientAssociation[] = [
   },
   {
     name: 'The Nagpur Ashok',
-    sector: 'Hotel',
+    sector: 'Hotel & event partner',
     city: 'Nagpur',
-    workFilterId: null,
-    summary: 'Listed Nagpur hotel client in the Annapurna Offset brochure.',
+    workFilterId: 'nagpur-ashok',
+    summary:
+      'Hospitality partner with large-format illuminated welcome archway signage at Vibhagiya Krida Sankul, Nagpur.',
+  },
+  {
+    name: 'IIM Nagpur',
+    sector: 'Institutional',
+    city: 'Nagpur',
+    workFilterId: 'corporate-gifting',
+    summary: 'Laser-engraved matte black insulated steel flasks carrying the IIM Nagpur crest.',
+  },
+  {
+    name: 'Excel (A Subsidiary of Greaves)',
+    sector: 'Corporate gifting & print',
+    city: 'India',
+    workFilterId: 'corporate-gifting',
+    summary:
+      'Complete branded corporate gift sets: kraft rigid box, insulated flask, travel mug, leatherette pad, metal keychain, pen and desk stand.',
+  },
+  {
+    name: 'Deloitte · Hitachi · GEICO',
+    sector: 'Corporate merchandise',
+    city: 'Corporate',
+    workFilterId: 'corporate-gifting',
+    summary: 'Custom logo-printed ceramic coffee mugs across corporate and personalisation runs.',
+  },
+  {
+    name: 'Natural Care & Atlas',
+    sector: 'Promotional merchandise',
+    city: 'Regional',
+    workFilterId: 'corporate-gifting',
+    summary: 'Multi-panel custom screen-printed folding promotional umbrellas.',
+  },
+  {
+    name: 'Implantswiss',
+    sector: 'Healthcare print',
+    city: 'Regional',
+    workFilterId: 'corporate-gifting',
+    summary: 'Large-format monochrome frosted glass & architectural graphic print proofs.',
   },
   {
     name: 'Le Méridien Nagpur',

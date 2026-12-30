@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import {
   ASSOCIATION_SHOWCASES,
+  WORK_ITEMS,
   getItemEnquiryCategory,
   getWorkItemById,
   type WorkItem,
@@ -28,16 +29,22 @@ const {
 
 const shortActionLabel: Record<string, string> = {
   'radisson-blu': 'View Radisson Blu work',
+  'corporate-gifting': 'View corporate & IIM work',
   essentia: 'View Essentia work',
+  'nagpur-ashok': 'View Hotel Ashok signage',
   'romeo-lane': 'View Romeo Lane work',
   'farzi-cafe': 'View Farzi Cafe work',
 };
 
-// Full-bleed ceramic photos & square solid-field vinyls keep cover; graphic print pieces always contain on warm paper mat.
+// Full-bleed photos & square solid-field vinyls keep cover; graphic print pieces always contain on warm paper mat.
 const coverOkIds = new Set([
   'radisson-mug-building',
   'radisson-mug-logo',
   'radisson-tck-vinyl',
+  'excel-corporate-gift-kit',
+  'corporate-mugs-deloitte-hitachi',
+  'excel-kraft-gift-box',
+  'excel-executive-notebook',
 ]);
 
 const shotLinkClass = (item: WorkItem) =>
@@ -80,7 +87,7 @@ const dossiers = ASSOCIATION_SHOWCASES.map((showcase, index) => {
       </div>
       {showAllWorkLink && (
         <a class="text-link" href="/work">
-          <span>Browse all 25 work items</span>
+          <span>Browse all {WORK_ITEMS.length} work items</span>
           <Icon name="arrow-right" size={16} />
         </a>
       )}

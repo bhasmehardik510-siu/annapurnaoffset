@@ -18,21 +18,28 @@ import biotiqueImg from '../assets/images/prod-biotique-collection.webp';
 import giftBoxClosedImg from '../assets/images/gift-box-closed.webp';
 import giftBoxOpenImg from '../assets/images/gift-box-open.webp';
 import radissonMugBuildingImg from '../assets/images/radisson-mug-building.webp';
-import radissonMugLogoImg from '../assets/images/radisson-mug-logo.webp';
 import mangoManiaImg from '../assets/images/mango-mania-menu.webp';
 
 import radissonBreakfastPosterImg from '../assets/images/radisson-breakfast-poster.webp';
 import radissonOnamFeastImg from '../assets/images/radisson-onam-feast.webp';
-import radissonNewYearCreativeImg from '../assets/images/radisson-new-year-creative.webp';
+import radissonCakewalkSweetnessImg from '../assets/images/radisson-cakewalk-sweetness.webp';
+import radissonNihaoSushiImg from '../assets/images/radisson-nihao-sushi.webp';
 import essentiaKarwaChauthImg from '../assets/images/essentia-karwa-chauth-print.webp';
+import excelExecutiveNotebookImg from '../assets/images/excel-executive-notebook.webp';
 
 import essentiaDimsumStandeeImg from '../assets/images/essentia-dimsum-standee.webp';
 import essentiaSizzlerStandeeImg from '../assets/images/essentia-sizzler-standee.webp';
 import essentiaBanquetSunboardImg from '../assets/images/essentia-banquet-sunboard.webp';
 import romeoLaneBannerImg from '../assets/images/romeo-lane-banner.webp';
+import artOfLivingAshokArchImg from '../assets/images/art-of-living-ashok-arch.webp';
 import radissonTckVinylImg from '../assets/images/radisson-tck-vinyl.webp';
 import radissonEthylVinylImg from '../assets/images/radisson-ethyl-vinyl.webp';
 import farziLicenceBoardImg from '../assets/images/farzi-licence-board.webp';
+import excelCorporateGiftKitImg from '../assets/images/excel-corporate-gift-kit.webp';
+import excelKraftGiftBoxImg from '../assets/images/excel-kraft-gift-box.webp';
+import corporateMugsImg from '../assets/images/corporate-mugs-deloitte-hitachi.webp';
+import iimNagpurBottleImg from '../assets/images/iim-nagpur-bottle.webp';
+import atlasUmbrellaImg from '../assets/images/atlas-promotional-umbrella.webp';
 
 const waUrl = buildWhatsappUrl();
 
@@ -52,6 +59,22 @@ interface GalleryPhoto {
 const galleryByGroup: Record<string, GalleryPhoto[]> = {
   stationery: [
     {
+      src: excelExecutiveNotebookImg,
+      alt: 'Matte black hardcover executive notebook printed with the Excel A Subsidiary of Greaves logo',
+      caption: 'Custom executive pad',
+      partner: 'Excel (Greaves)',
+      square: true,
+      cover: true,
+    },
+    {
+      src: radissonCakewalkSweetnessImg,
+      alt: 'Cream display creative for Radisson Blu Hotel Nagpur and Cakewalk titled Whisking Up The Sweetness',
+      caption: 'Cakewalk display menu',
+      partner: 'Radisson Blu (Cakewalk)',
+      tall: true,
+      containTint: true,
+    },
+    {
       src: mangoManiaImg,
       alt: 'Printed yellow Mango Mania single-sheet restaurant menu listing drinks, appetisers, mains and desserts',
       caption: 'Printed single-sheet restaurant menu',
@@ -68,18 +91,18 @@ const galleryByGroup: Record<string, GalleryPhoto[]> = {
       containTint: true,
     },
     {
-      src: radissonOnamFeastImg,
-      alt: 'Sunboard dining creative for Radisson Blu Nagpur and TCK titled Celebrate Onam Feast with banana-leaf sadhya spread',
-      caption: 'Onam Sadhya dining creative',
-      partner: 'Radisson Blu Nagpur (TCK)',
+      src: radissonNihaoSushiImg,
+      alt: 'Warm restaurant-lit Haku Sushi dining poster for Radisson Blu Nagpur and Ni Hao',
+      caption: 'Haku Sushi dining creative',
+      partner: 'Radisson Blu (Ni Hao)',
       tall: true,
       containTint: true,
     },
     {
-      src: radissonNewYearCreativeImg,
-      alt: 'Gold and cream New Year Celebrations print for Radisson Blu Nagpur listing dining packages across TCK, Indiya Oye and Ni Hao',
-      caption: 'New Year dining tariff print',
-      partner: 'Radisson Blu Nagpur',
+      src: radissonOnamFeastImg,
+      alt: 'Sunboard dining creative for Radisson Blu Nagpur and TCK titled Celebrate Onam Feast with banana-leaf sadhya spread',
+      caption: 'Onam Sadhya dining creative',
+      partner: 'Radisson Blu Nagpur (TCK)',
       tall: true,
       containTint: true,
     },
@@ -142,6 +165,38 @@ const galleryByGroup: Record<string, GalleryPhoto[]> = {
   ],
   'cups-packaging': [
     {
+      src: excelCorporateGiftKitImg,
+      alt: 'Custom branded corporate gift kit for Excel showing kraft box, insulated flask, travel mug, notebook, keychain, pen and phone stand',
+      caption: 'Complete corporate gift kit',
+      partner: 'Excel (Greaves)',
+      wide: true,
+      cover: true,
+    },
+    {
+      src: excelKraftGiftBoxImg,
+      alt: 'Square rigid natural kraft packaging box printed with the Excel A Subsidiary of Greaves logo',
+      caption: 'Custom printed kraft gift box',
+      partner: 'Excel (Greaves)',
+      square: true,
+      cover: true,
+    },
+    {
+      src: iimNagpurBottleImg,
+      alt: 'Matte black stainless-steel insulated water bottle laser-engraved with the white IIM Nagpur crest',
+      caption: 'Engraved insulated steel flask',
+      partner: 'IIM Nagpur',
+      square: true,
+      cover: true,
+    },
+    {
+      src: corporateMugsImg,
+      alt: 'Five custom-printed ceramic coffee mugs displaying Deloitte, Hitachi, GEICO, FSS and custom name logos',
+      caption: 'Corporate logo-printed mugs',
+      partner: 'Deloitte · Hitachi · GEICO',
+      wide: true,
+      cover: true,
+    },
+    {
       src: radissonMugBuildingImg,
       alt: 'White ceramic mug printed with an evening photograph of Radisson Blu Hotel Nagpur resting on a printed Radisson Blu envelope',
       caption: 'Photo-printed ceramic mug & printed envelope',
@@ -164,12 +219,12 @@ const galleryByGroup: Record<string, GalleryPhoto[]> = {
       cover: true,
     },
     {
-      src: radissonMugLogoImg,
-      alt: 'White ceramic coffee mug printed with Radisson Blu Nagpur logo',
-      caption: 'Printed ceramic logo mug',
-      partner: 'Radisson Blu Nagpur',
+      src: atlasUmbrellaImg,
+      alt: 'Two open multi-panel folding promotional umbrellas printed with Natural Care and Atlas logos',
+      caption: 'Promotional printed umbrellas',
+      partner: 'Natural Care & Atlas',
       wide: true,
-      cover: true,
+      containTint: true,
     },
   ],
   biotique: [
@@ -232,6 +287,15 @@ const signageShowcaseGallery: GalleryPhoto[] = [
     caption: '2.5 × 2.5 ft Ethyl vinyl graphic',
     partner: 'Radisson Blu Nagpur',
     square: true,
+    containTint: true,
+  },
+  {
+    src: artOfLivingAshokArchImg,
+    alt: 'Large illuminated welcome entry archway at Vibhagiya Krida Sankul Nagpur featuring Hotel Ashok Nagpur branding',
+    caption: 'Illuminated event entry archway',
+    partner: 'The Nagpur Ashok',
+    wide: true,
+    banner: true,
     containTint: true,
   },
   {

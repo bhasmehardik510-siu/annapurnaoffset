@@ -8,6 +8,10 @@ import radissonNewYearCreative from '../assets/images/radisson-new-year-creative
 import radissonChristmasCreative from '../assets/images/radisson-christmas-creative.webp';
 import radissonOnamFeast from '../assets/images/radisson-onam-feast.webp';
 import radissonRakhiCreative from '../assets/images/radisson-rakhi-creative.webp';
+import radissonSouthIndianFest from '../assets/images/radisson-south-indian-fest.webp';
+import radissonCakewalkSweetness from '../assets/images/radisson-cakewalk-sweetness.webp';
+import radissonBhuttaTck from '../assets/images/radisson-bhutta-tck.webp';
+import radissonNihaoSushi from '../assets/images/radisson-nihao-sushi.webp';
 import essentiaDimsumStandee from '../assets/images/essentia-dimsum-standee.webp';
 import essentiaSizzlerStandee from '../assets/images/essentia-sizzler-standee.webp';
 import essentiaSaojiStandee from '../assets/images/essentia-saoji-standee.webp';
@@ -15,6 +19,15 @@ import essentiaBanquetSunboard from '../assets/images/essentia-banquet-sunboard.
 import essentiaHalloweenPrint from '../assets/images/essentia-halloween-print.webp';
 import essentiaKarwaChauthPrint from '../assets/images/essentia-karwa-chauth-print.webp';
 import romeoLaneBanner from '../assets/images/romeo-lane-banner.webp';
+import artOfLivingAshokArch from '../assets/images/art-of-living-ashok-arch.webp';
+import iimNagpurBottle from '../assets/images/iim-nagpur-bottle.webp';
+import corporateMugsDeloitteHitachi from '../assets/images/corporate-mugs-deloitte-hitachi.webp';
+import excelCorporateGiftKit from '../assets/images/excel-corporate-gift-kit.webp';
+import excelKraftGiftBox from '../assets/images/excel-kraft-gift-box.webp';
+import excelExecutiveNotebook from '../assets/images/excel-executive-notebook.webp';
+import excelMetalKeychain from '../assets/images/excel-metal-keychain.webp';
+import atlasPromotionalUmbrella from '../assets/images/atlas-promotional-umbrella.webp';
+import implantswissPrintProof from '../assets/images/implantswiss-print-proof.webp';
 import giftBoxClosed from '../assets/images/gift-box-closed.webp';
 import giftBoxOpen from '../assets/images/gift-box-open.webp';
 import doorSignBlue from '../assets/images/door-sign-blue.webp';
@@ -37,6 +50,8 @@ export type ClientId =
   | 'essentia'
   | 'romeo-lane'
   | 'farzi-cafe'
+  | 'nagpur-ashok'
+  | 'corporate-gifting'
   | 'grand-icon'
   | 'unbranded';
 
@@ -53,6 +68,8 @@ export const CLIENT_FILTERS: { id: ClientId | 'all'; label: string }[] = [
   { id: 'all', label: 'All partners' },
   { id: 'radisson-blu', label: 'Radisson Blu Nagpur' },
   { id: 'essentia', label: 'Essentia Nagpur' },
+  { id: 'corporate-gifting', label: 'Corporate & Institutional' },
+  { id: 'nagpur-ashok', label: 'The Nagpur Ashok' },
   { id: 'romeo-lane', label: 'Romeo Lane' },
   { id: 'farzi-cafe', label: 'Farzi Cafe' },
   { id: 'grand-icon', label: 'The Grand Icon' },
@@ -94,6 +111,195 @@ export function getItemEnquiryCategory(item: WorkItem): string {
 }
 
 export const WORK_ITEMS: WorkItem[] = [
+  {
+    id: 'excel-corporate-gift-kit',
+    title: 'Excel (Greaves) — complete corporate gift kit',
+    category: 'branded-merchandise',
+    categoryLabel: 'Branded merchandise',
+    clientId: 'corporate-gifting',
+    clientName: 'Excel (A Subsidiary of Greaves)',
+    formatSpec: 'Corporate Gift Set',
+    caption: 'Custom branded corporate gift kit comprising kraft box, insulated flask, travel mug, notebook, metal keychain, pen and desk phone stand.',
+    alt: 'Custom branded corporate gift kit for Excel A Subsidiary of Greaves showing kraft box, insulated black flask, travel mug, notebook, keychain, pen and phone stand',
+    image: excelCorporateGiftKit,
+    featured: true,
+    span: 'span-7',
+    ratio: 'wide',
+  },
+  {
+    id: 'art-of-living-ashok-arch',
+    title: 'The Nagpur Ashok & Art of Living — welcome archway',
+    category: 'signage',
+    categoryLabel: 'Signage',
+    enquiryCategory: 'Standees, sunboards & event print',
+    clientId: 'nagpur-ashok',
+    clientName: 'The Nagpur Ashok',
+    formatSpec: 'Event Entry Archway',
+    caption: 'Large-format illuminated welcome entry archway produced for The Art of Living event at Vibhagiya Krida Sankul, Nagpur featuring Hotel Ashok branding.',
+    alt: 'Large illuminated welcome entry archway at Vibhagiya Krida Sankul Nagpur for The Art of Living featuring Hotel Ashok Nagpur branding on the side pillars',
+    image: artOfLivingAshokArch,
+    featured: true,
+    span: 'span-7',
+    contain: true,
+  },
+  {
+    id: 'corporate-mugs-deloitte-hitachi',
+    title: 'Deloitte, Hitachi & GEICO — branded ceramic mugs',
+    category: 'branded-merchandise',
+    categoryLabel: 'Branded merchandise',
+    clientId: 'corporate-gifting',
+    clientName: 'Deloitte · Hitachi · GEICO',
+    formatSpec: 'Branded Ceramic Mugs',
+    caption: 'Multi-colour branded ceramic mugs printed for corporate teams including Deloitte, Hitachi, GEICO and custom name runs.',
+    alt: 'Five custom-printed ceramic coffee mugs in red, black and charcoal displaying Deloitte, Hitachi, GEICO, FSS and custom name logos',
+    image: corporateMugsDeloitteHitachi,
+    featured: true,
+    span: 'span-5',
+    ratio: 'wide',
+  },
+  {
+    id: 'iim-nagpur-bottle',
+    title: 'IIM Nagpur — engraved insulated steel flask',
+    category: 'branded-merchandise',
+    categoryLabel: 'Branded merchandise',
+    clientId: 'corporate-gifting',
+    clientName: 'IIM Nagpur',
+    formatSpec: 'Engraved Steel Flask',
+    caption: 'Matte black insulated steel water bottle laser-engraved with the IIM Nagpur crest and typography.',
+    alt: 'Matte black stainless-steel insulated water bottle laser-engraved with the white IIM Nagpur institutional crest',
+    image: iimNagpurBottle,
+    featured: true,
+    span: 'span-5',
+    ratio: 'square',
+  },
+  {
+    id: 'excel-kraft-gift-box',
+    title: 'Excel (Greaves) — branded kraft gift box',
+    category: 'packaging',
+    categoryLabel: 'Packaging',
+    clientId: 'corporate-gifting',
+    clientName: 'Excel (A Subsidiary of Greaves)',
+    formatSpec: 'Branded Kraft Box',
+    caption: 'Rigid kraft corrugated presentation box printed with full-colour Excel branding.',
+    alt: 'Square rigid natural kraft packaging box printed with the Excel A Subsidiary of Greaves logo on the lid',
+    image: excelKraftGiftBox,
+    span: 'span-5',
+    ratio: 'square',
+  },
+  {
+    id: 'excel-executive-notebook',
+    title: 'Excel (Greaves) — black executive pad',
+    category: 'cards-stationery',
+    categoryLabel: 'Cards & stationery',
+    clientId: 'corporate-gifting',
+    clientName: 'Excel (A Subsidiary of Greaves)',
+    formatSpec: 'Executive Pad',
+    caption: 'Custom branded matte-black hardcover executive diary and notebook.',
+    alt: 'Matte black hardcover executive notebook printed with the Excel A Subsidiary of Greaves logo',
+    image: excelExecutiveNotebook,
+    span: 'span-5',
+    ratio: 'square',
+  },
+  {
+    id: 'excel-metal-keychain',
+    title: 'Excel (Greaves) — metal & leatherette keychain',
+    category: 'branded-merchandise',
+    categoryLabel: 'Branded merchandise',
+    clientId: 'corporate-gifting',
+    clientName: 'Excel (A Subsidiary of Greaves)',
+    formatSpec: 'Metal Keychain',
+    caption: 'Brushed metal and textured black strap corporate keychain with precision logo print.',
+    alt: 'Close-up of a metal and black leatherette corporate keychain printed with the Excel logo resting on a branded kraft box',
+    image: excelMetalKeychain,
+    span: 'span-4',
+    ratio: 'square',
+  },
+  {
+    id: 'atlas-promotional-umbrella',
+    title: 'Natural Care & Atlas — printed folding umbrellas',
+    category: 'branded-merchandise',
+    categoryLabel: 'Branded merchandise',
+    clientId: 'corporate-gifting',
+    clientName: 'Natural Care & Atlas',
+    formatSpec: 'Printed Umbrella',
+    caption: 'Multi-panel corporate folding umbrellas screen-printed with brand logos in royal blue, red and white.',
+    alt: 'Two open multi-panel folding promotional umbrellas printed with Natural Care and Atlas logos in blue, red and white',
+    image: atlasPromotionalUmbrella,
+    span: 'span-4',
+    contain: true,
+  },
+  {
+    id: 'radisson-south-indian-fest',
+    title: 'Radisson Blu Nagpur (TCK) — South Indian Food Festival',
+    category: 'menus',
+    categoryLabel: 'Menus',
+    enquiryCategory: 'Standees, sunboards & event print',
+    clientId: 'radisson-blu',
+    clientName: 'Radisson Blu Hotel Nagpur',
+    formatSpec: 'Festival Print',
+    caption: 'Promotional dining poster for TCK at Radisson Blu Nagpur celebrating the South Indian Food Festival.',
+    alt: 'Green illustrated South Indian Food Festival dining creative for Radisson Blu Nagpur and TCK featuring traditional temple motifs and cuisine photography',
+    image: radissonSouthIndianFest,
+    span: 'span-4',
+    contain: true,
+  },
+  {
+    id: 'radisson-cakewalk-sweetness',
+    title: 'Radisson Blu Nagpur (Cakewalk) — pastry showcase print',
+    category: 'menus',
+    categoryLabel: 'Menus',
+    clientId: 'radisson-blu',
+    clientName: 'Radisson Blu Hotel Nagpur',
+    formatSpec: 'Bakery Display Print',
+    caption: 'Bright display poster printed for Cakewalk pastry shop at Radisson Blu Hotel Nagpur.',
+    alt: 'Cream display creative for Radisson Blu Hotel Nagpur and Cakewalk titled Whisking Up The Sweetness with cupcakes and doughnuts',
+    image: radissonCakewalkSweetness,
+    featured: true,
+    span: 'span-4',
+    contain: true,
+  },
+  {
+    id: 'radisson-bhutta-tck',
+    title: 'Radisson Blu Nagpur (TCK) — Charcoal Bhutta creative',
+    category: 'menus',
+    categoryLabel: 'Menus',
+    clientId: 'radisson-blu',
+    clientName: 'Radisson Blu Hotel Nagpur',
+    formatSpec: 'Dining Promo Print',
+    caption: 'Dark food-photography dining standee print for TCK — The Creative Kitchen at Radisson Blu Nagpur.',
+    alt: 'Dark flame-lit food creative for Radisson Blu Nagpur and TCK featuring roasted charcoal bhutta corn',
+    image: radissonBhuttaTck,
+    span: 'span-4',
+    contain: true,
+  },
+  {
+    id: 'radisson-nihao-sushi',
+    title: 'Radisson Blu Nagpur (Ni Hao) — Haku Sushi menu promo',
+    category: 'menus',
+    categoryLabel: 'Menus',
+    clientId: 'radisson-blu',
+    clientName: 'Radisson Blu Hotel Nagpur',
+    formatSpec: 'Dining Promo Print',
+    caption: 'Japanese cuisine festival poster produced for Ni Hao at Radisson Blu Nagpur.',
+    alt: 'Warm restaurant-lit Haku Sushi dining poster for Radisson Blu Nagpur and Ni Hao showing chopsticks holding sushi',
+    image: radissonNihaoSushi,
+    span: 'span-4',
+    contain: true,
+  },
+  {
+    id: 'implantswiss-print-proof',
+    title: 'Implantswiss — architectural & glass print proof',
+    category: 'cards-stationery',
+    categoryLabel: 'Cards & stationery',
+    clientId: 'corporate-gifting',
+    clientName: 'Implantswiss',
+    formatSpec: 'Glass Graphic Proof',
+    caption: 'Monochrome press proof sheet prepared for frosted clinic glass and interior graphics.',
+    alt: 'Printed monochrome graphic sheet for Implantswiss titled Smart Choice High Quality Swiss Implant',
+    image: implantswissPrintProof,
+    span: 'span-4',
+    contain: true,
+  },
   {
     id: 'radisson-mug-building',
     title: 'Radisson Blu Hotel Nagpur — mug & envelope',
@@ -485,17 +691,33 @@ export const ASSOCIATION_SHOWCASES: AssociationShowcase[] = [
   {
     id: 'radisson-blu',
     name: 'Radisson Blu Hotel Nagpur',
-    tagline: 'TCK — The Creative Kitchen · Indiya Oye · Ni Hao · Ethyl',
+    tagline: 'TCK — The Creative Kitchen · Indiya Oye · Ni Hao · Ethyl · Cakewalk',
     location: 'Nagpur',
     deliverablesSummary:
-      'Branded ceramic mugs, printed hotel envelopes, breakfast timing posters, 2.5 × 2.5 ft vinyl graphics and festive dining creatives.',
+      'Branded ceramic mugs, printed hotel envelopes, breakfast timing posters, 2.5 × 2.5 ft vinyl graphics and outlet dining creatives across five hotel venues.',
     workFilter: 'radisson-blu',
     heroItemId: 'radisson-mug-building',
     sampleItemIds: [
-      'radisson-onam-feast',
+      'radisson-cakewalk-sweetness',
       'radisson-tck-vinyl',
-      'radisson-breakfast-poster',
-      'radisson-ethyl-vinyl',
+      'radisson-onam-feast',
+      'radisson-nihao-sushi',
+    ],
+  },
+  {
+    id: 'corporate-gifting',
+    name: 'Corporate & Institutional Gifting',
+    tagline: 'Excel (Greaves) · IIM Nagpur · Deloitte · Hitachi · GEICO · Atlas',
+    location: 'Nagpur & Pan-India',
+    deliverablesSummary:
+      'Custom-branded corporate gift boxes, laser-engraved insulated flasks, ceramic logo mugs, executive leatherette pads, metal keychains and promotional umbrellas.',
+    workFilter: 'corporate-gifting',
+    heroItemId: 'excel-corporate-gift-kit',
+    sampleItemIds: [
+      'corporate-mugs-deloitte-hitachi',
+      'iim-nagpur-bottle',
+      'excel-kraft-gift-box',
+      'atlas-promotional-umbrella',
     ],
   },
   {
@@ -513,6 +735,17 @@ export const ASSOCIATION_SHOWCASES: AssociationShowcase[] = [
       'essentia-saoji-standee',
       'essentia-halloween-print',
     ],
+  },
+  {
+    id: 'nagpur-ashok',
+    name: 'The Nagpur Ashok & Event Archways',
+    tagline: 'Large-Format Entry Signage · Vibhagiya Krida Sankul Nagpur',
+    location: 'Nagpur',
+    deliverablesSummary:
+      'Illuminated event welcome archway and venue branding structures produced for The Nagpur Ashok and The Art of Living.',
+    workFilter: 'nagpur-ashok',
+    heroItemId: 'art-of-living-ashok-arch',
+    sampleItemIds: ['art-of-living-ashok-arch'],
   },
   {
     id: 'romeo-lane',

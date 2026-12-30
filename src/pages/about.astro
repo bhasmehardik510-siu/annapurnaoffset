@@ -33,7 +33,15 @@ const capabilities = [
   },
 ];
 
-const civicClientNames = new Set(['Central Railway', 'Nagpur Airport']);
+const civicClientNames = new Set([
+  'Central Railway',
+  'Nagpur Airport',
+  'IIM Nagpur',
+  'Excel (A Subsidiary of Greaves)',
+  'Deloitte · Hitachi · GEICO',
+  'Natural Care & Atlas',
+  'Implantswiss',
+]);
 const diningClientNames = new Set([
   'Romeo Lane Nagpur',
   'Farzi Cafe (Mishash Hospitality)',
@@ -49,7 +57,7 @@ const civicClients = CLIENT_ASSOCIATIONS.filter((c) => civicClientNames.has(c.na
 const clientGroups = [
   { title: 'Hotels & convention properties', items: hotelClients },
   { title: 'Dining, lounges & food groups', items: diningClients },
-  { title: 'Transit & institutional', items: civicClients },
+  { title: 'Corporate, transit & institutional', items: civicClients },
 ];
 ---
 <BaseLayout
