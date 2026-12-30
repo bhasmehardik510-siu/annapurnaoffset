@@ -384,8 +384,9 @@ const jumpItems = [
                   <a
                     class="btn btn-primary btn-sm"
                     href={`/enquiry?category=${encodeURIComponent(group.enquiryCategory)}`}
+                    aria-label={`Get a quote for ${group.title}`}
                   >
-                    <span>Enquire about {group.title.toLowerCase()}</span>
+                    <span>Get a quote</span>
                     <Icon name="arrow-right" size={16} />
                   </a>
                   <a
@@ -487,8 +488,9 @@ const jumpItems = [
                     <a
                       class="btn btn-primary btn-sm"
                       href={`/enquiry?category=${encodeURIComponent('Standees, sunboards & event print')}`}
+                      aria-label="Get a quote for standees, sunboards and event print"
                     >
-                      <span>Enquire about standees &amp; signage</span>
+                      <span>Get a quote</span>
                       <Icon name="arrow-right" size={16} />
                     </a>
                     <a

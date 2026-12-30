@@ -872,23 +872,30 @@ html.ao-motion [data-reveal-delay='4'] { transition-delay: 200ms; }
 
 .category-row {
   border-bottom: 1px solid var(--rule);
-}
-
-.category-row a {
-  display: grid;
-  grid-template-columns: 2.4rem 1fr auto;
-  gap: 0.45rem 1rem;
-  align-items: baseline;
-  padding: 1.15rem 0.25rem;
-  text-decoration: none;
-  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-block: 1.05rem;
   transition: background-color 150ms ease, padding-inline 150ms ease;
 }
 
-.category-row a:hover,
-.category-row a:focus-visible {
-  background: var(--bg);
-  padding-inline: 0.75rem;
+.category-row:hover {
+  background: var(--bg-warm);
+  padding-inline: 0.65rem;
+}
+
+.category-row-link {
+  display: grid;
+  grid-template-columns: 2.4rem 1fr;
+  gap: 0.35rem 0.9rem;
+  align-items: baseline;
+  text-decoration: none;
+  color: var(--ink);
+  min-width: 0;
+}
+
+.category-row-link:hover .cat-title {
+  color: var(--brand-red);
 }
 
 .cat-num {
@@ -904,30 +911,47 @@ html.ao-motion [data-reveal-delay='4'] { transition-delay: 200ms; }
   font-size: clamp(1.22rem, 2.4vw, 1.5rem);
   font-weight: 600;
   color: var(--ink);
+  transition: color 140ms ease;
 }
 
 .cat-desc {
-  grid-column: 2 / 4;
+  grid-column: 2 / 3;
   font-size: 0.95rem;
   color: var(--ink-muted);
-  max-width: 60ch;
+  max-width: 58ch;
 }
 
-.cat-arrow {
-  color: var(--brand-red);
-  font-weight: 700;
-  display: inline-flex;
+.category-row-actions {
+  display: flex;
   align-items: center;
+  padding-left: 3.3rem;
+  flex-shrink: 0;
+}
+
+.category-quote-btn {
+  min-height: 44px;
+  white-space: nowrap;
 }
 
 @media (min-width: 768px) {
-  .category-row a {
-    grid-template-columns: 3rem 1.05fr 1.6fr auto;
+  .category-row {
+    flex-direction: row;
     align-items: center;
-    padding-block: 1.3rem;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding-block: 1.25rem;
+  }
+  .category-row-link {
+    flex: 1 1 auto;
+    grid-template-columns: 3rem 1.05fr 1.6fr;
+    align-items: center;
+    gap: 0.5rem 1rem;
   }
   .cat-desc {
     grid-column: auto;
+  }
+  .category-row-actions {
+    padding-left: 0;
   }
 }
 
@@ -2130,64 +2154,64 @@ dialog.lightbox::backdrop {
   outline-color: var(--brand-gold);
 }
 
-/* Proof facts ledger band (Home) */
-.proof-strip {
+/* Approved Clients Trust Strip (Home) */
+.client-trust-strip {
   border-top: 1px solid var(--rule-strong);
   border-bottom: 1px solid var(--rule-strong);
-  background: var(--bg-warm);
+  background: var(--bg);
+  padding-block: 1.15rem;
 }
 
-.proof-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
+.client-trust-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.client-trust-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--brand-red);
+}
+
+.client-trust-more:hover {
+  text-decoration: underline;
+}
+
+.client-trust-list {
+  list-style: none;
   margin: 0;
   padding: 0;
-  list-style: none;
-}
-
-@media (min-width: 768px) {
-  .proof-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-.proof-grid li {
-  padding: 1.1rem 0.75rem 1.1rem 0;
-  border-bottom: 1px solid var(--rule);
   display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.15rem;
+  align-items: center;
 }
 
-@media (min-width: 768px) {
-  .proof-grid li {
-    border-bottom: 0;
-    border-right: 1px solid var(--rule);
-    padding: 1.25rem 1.25rem 1.25rem 0;
-  }
-  .proof-grid li:not(:first-child) {
-    padding-left: 1.25rem;
-  }
-  .proof-grid li:last-child {
-    border-right: 0;
-  }
-}
-
-.proof-grid li:nth-last-child(-n+2) {
-  border-bottom: 0;
-}
-
-.proof-val {
+.client-trust-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   font-family: var(--font-display);
-  font-size: clamp(1.25rem, 2.5vw, 1.65rem);
-  font-weight: 700;
+  font-size: clamp(0.95rem, 1.4vw, 1.05rem);
+  font-weight: 600;
   color: var(--ink);
-  font-variant-numeric: tabular-nums;
 }
 
-.proof-lbl {
-  font-size: 0.85rem;
-  color: var(--ink-muted);
+.client-trust-list li::before {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  background: var(--brand-orange);
+  flex-shrink: 0;
 }
 
 /* Work page enhancements */

@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import AssociationDossier from '../components/AssociationDossier.astro';
-import { SITE, CLIENT_ASSOCIATIONS, buildWhatsappUrl } from '../data/site';
+import { SITE, CLIENTS, CLIENT_ASSOCIATIONS, buildWhatsappUrl } from '../data/site';
 import { getWorkItemById, type WorkItem } from '../data/work';
 import heroPhoto from '../assets/images/radisson-mug-building.webp';
 
@@ -40,36 +40,42 @@ const homeCategories = [
     title: 'Stationery & print',
     desc: 'Menu cards, visiting cards, letterheads, envelopes, invoice books, folders and registers.',
     href: '/products#stationery',
+    enquiryCategory: 'Stationery & printed cards',
   },
   {
     num: '02',
     title: 'Dry amenities',
     desc: 'Dental, shaving, sewing, care and executive kits, combs, shoe shiners, slippers and DND tags.',
     href: '/products#dry-amenities',
+    enquiryCategory: 'Dry amenities',
   },
   {
     num: '03',
     title: 'Wet amenities',
     desc: 'Shampoo, conditioner, moisturiser, shower gel, foam bath, hair oil, hand wash and soaps.',
     href: '/products#wet-amenities',
+    enquiryCategory: 'Wet amenities',
   },
   {
     num: '04',
     title: 'Tray amenities',
     desc: 'Tea & coffee sachets, sugar, stirrers, coasters, glass covers, bottle tags, kettles and trays.',
     href: '/products#tray-amenities',
+    enquiryCategory: 'Tray amenities',
   },
   {
     num: '05',
     title: 'Printed cups & packaging',
     desc: 'Custom rigid gift boxes, die-cut packaging and branded cups made to order.',
     href: '/products#cups-packaging',
+    enquiryCategory: 'Printed cups & packaging',
   },
   {
     num: '06',
     title: 'Biotique hospitality range',
     desc: 'Bottles, pump dispensers, tubes, soaps, lip balm, shave gel and toothpaste from Biotique.',
     href: '/products#biotique',
+    enquiryCategory: 'Biotique hospitality range',
   },
 ];
 
@@ -181,25 +187,19 @@ const clientGroups = [
     </div>
   </section>
 
-  <section class="proof-strip" aria-label="Key business facts">
+  <section class="client-trust-strip" aria-label="Approved client partners">
     <div class="container">
-      <ul class="proof-grid">
-        <li>
-          <span class="proof-val">{SITE.yearsInBusiness} years</span>
-          <span class="proof-lbl">Printing &amp; hospitality supply</span>
-        </li>
-        <li>
-          <span class="proof-val">{SITE.teamSize} people</span>
-          <span class="proof-lbl">In-house Nagpur team</span>
-        </li>
-        <li>
-          <span class="proof-val">Vidarbha</span>
-          <span class="proof-lbl">Service area around Nagpur</span>
-        </li>
-        <li>
-          <span class="proof-val">Mon–Sat</span>
-          <span class="proof-lbl">{SITE.hours}</span>
-        </li>
+      <div class="client-trust-head">
+        <span class="eyebrow">Approved clients</span>
+        <a class="client-trust-more" href="#clients-heading">
+          <span>Full partner roster</span>
+          <Icon name="arrow-right" size={14} />
+        </a>
+      </div>
+      <ul class="client-trust-list">
+        {CLIENTS.map((client) => (
+          <li>{client}</li>
+        ))}
       </ul>
     </div>
   </section>
@@ -326,14 +326,21 @@ const clientGroups = [
       <ul class="category-index" data-reveal>
         {homeCategories.map((cat) => (
           <li class="category-row">
-            <a href={cat.href}>
+            <a class="category-row-link" href={cat.href}>
               <span class="cat-num">{cat.num}</span>
               <span class="cat-title">{cat.title}</span>
               <span class="cat-desc">{cat.desc}</span>
-              <span class="cat-arrow" aria-hidden="true">
-                <Icon name="arrow-right" size={18} />
-              </span>
             </a>
+            <div class="category-row-actions">
+              <a
+                class="btn btn-outline btn-sm category-quote-btn"
+                href={`/enquiry?category=${encodeURIComponent(cat.enquiryCategory)}`}
+                aria-label={`Get a quote for ${cat.title}`}
+              >
+                <span>Get a quote</span>
+                <Icon name="arrow-right" size={15} />
+              </a>
+            </div>
           </li>
         ))}
       </ul>
